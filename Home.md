@@ -1,4 +1,4 @@
 # SlaxWeb Framework
 
 Contents:
-* [Documentation]
+* [Documentation](https://github.com/SlaxWeb/Framework/wiki/Documentation)
