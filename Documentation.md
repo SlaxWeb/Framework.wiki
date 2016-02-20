@@ -32,18 +32,19 @@ must provide a way to install and remove those components.
 
 1. Bootstrap
 2. Config
-3. Hooks
-4. Router
+3. Logger
+4. Hooks
+5. Router
 
 Above components are the bare minimum components for the framework to work, the
 ones below are optional.
-5. View
-6. Database
-7. Session (recommends Database)
-8. Former (requires Database)
-9. CRUD (requires View, Database and Former)
-10. Login (requires View, Database and Session)
-11. Translation
+6. View
+7. Database
+8. Session (recommends Database)
+9. Former (requires Database)
+10. CRUD (requires View, Database and Former)
+11. Login (requires View, Database and Session)
+12. Translation
 
 All the components are explained further in the document.
 
@@ -263,7 +264,17 @@ The *configResourceLocation* container property must also be set prior to using
 the *config.service*, as it is used when instantiation the SlaxWeb\Config\Config
 class. It must hold a valid path to the configuration resource location.
 
-## 7 Hooks
+## 7 Logger
+
+The Logger is also one of the bare minimum components required for normal
+operation of the Framework. While it may not provide any functionality that is
+required to run the Framework, but it provides the developer a tool that makes
+debugging available at all. Since there already is a perfect tool for logging,
+SlaxWeb will not provide any special functionality for a logger, but just reuse
+the Monolog logger. The Logger component only provides a service provider, that
+will expose it to the DIC.
+
+## 8 Hooks
 
 The Hooks component is also one of the main components of the SlaxWeb\Framework,
 it provides functionality for executing arbitrary code, throughout the core
@@ -284,23 +295,26 @@ hook may however hold multiple user definitions. A user definition is a callable
 that gets executed, when the executor is called with the hook name as the
 parameter.
 
-### 7.1 The loader
+The Hook component must also log every action with the logger that must be
+provided to it at instantiation.
+
+### 8.1 The loader
 
 The loader is a method, that retrieves a user definition as input, and stores it
 in the protected property.
 
-### 7.2 The container
+### 8.2 The container
 
 The container is basically just an internal protected property that holds the
 hooks user definitions.
 
-### 7.3 The executor
+### 8.3 The executor
 
 The executor is a prepared method in the Hooks class, that takes the name of the
 hook as an input parameter, and it loads all user definitions for that hook from
 the container, and calls the callable one after another, in a FIFO fashion.
 
-## 8 Router
+## 9 Router
 
 The router is probably one of the most important components of the whole
 framework, due to its role. Without the router, an incoming request could not be
@@ -358,3 +372,6 @@ The Router also defines the following Hooks points:
 * router.before.routeExecute
 * router.after.routeExecute
 * router.error.routeNotFound
+
+The Router component must also log every action with the logger that must be
+provided to it at instantiation.
