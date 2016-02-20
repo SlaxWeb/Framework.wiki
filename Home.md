@@ -15,3 +15,4 @@ contribution is more than welcome!
 ## Contents
 * [Development](Development)
 * [Documentation](Documentation)
+* [Coding Style](Coding-Style)
