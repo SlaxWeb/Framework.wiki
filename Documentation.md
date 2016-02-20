@@ -65,57 +65,37 @@ The Framework must also provide the MVC directory structure upon installation.
 
 ## 5 Bootstrap
 
-**needs complete rewrite, based on below components**
-
 Bootstrap is the main component of the framework, and it must also extend the
 Pimple DIC. The bootstrap is responsible for starting the user application, with
-the help of the Router component. The bootstrap component must also provide the
-framework provider, which defines the following components in the DIC:
-* Config
-* Router
-* Hooks
+the help of the Router component, and providing a dependency injection
+container, it is also responsible for instantiating all other components, and
+exposing them to the DIC through their providers. It must load user defined
+providers, routes, user hook definitions, and most importantly, the
+configuration files.
 
 To satisfy the above description, the Bootstrap component will be comprised of
-following classes:
-* SlaxWeb\Bootstrap
-* SlaxWeb\FrameworkProvider
+following classes and files:
+* SlaxWeb\Application class
+* index.php
 
-### 5.1 SlaxWeb\Application class
+When the bootstrap package is installed, it must copy the main index.php to the
+public directory. The index.php file requires the composer autoloader, and sets
+all required properties in to the DIC, and instantiates the Application class.
+It then proceeds by registering the following providers:
+* SlaxWeb\Config\ServiceProvider
+* SlaxWeb\Logger\ServiceProvider
+* SlaxWeb\Hooks\ServiceProvider
+* SlaxWeb\Router\ServiceProvider
 
-The SlaxWeb\Application class is the main class of the Framework, and is
-required for it to work. It extends from the Pimple\Container DIC and inherits
-all the functionality of a DIC. The instance of the SlaxWeb\Application is then
-used throughout the framework as the DIC.
+It is important that all required properties and services are set, prior to
+calling the **init** method of the Application class. The **init** method, loads
+all the required configuration files, hook definitions, and registers all other
+providers with the DIC.
 
-*After the SlaxWeb\Application is instantiated, it must register the
-SlaxWeb\FrameworkProvider, and with it, its job is done.*
-
-It provides only one method, **run()**, which starts the execution of the
-application. When this method is invoked, it must load the SlaxWeb\Router and
-parse the request, and execute the route. When the route has finished executing
-it must instruct the Response class to dump all its contents to output.
-
-### *5.3 SlaxWeb\FrameworkProvider*
-
-**This section will probably go away. Every module should provide its own
-provider**
-
-*The SlaxWeb\FrameworkProvider needs to extend from the
-Pimple\ServiceProdivderInterface interface, to be qualified as a provider in the
-Pimple DIC.*
-
-*The Provider must define the following services:*
-* *Config*
-* *Request*
-* *Response*
-* *Router*
-* *Hooks*
-
-*All of the above services are explained in more detail below. The Framework
-provider must be registered to the DIC by the SlaxWeb\Application class, and
-should receive an instance of the class as a dependency. Of course, this
-dependency can not be handled by the container, as the container will not have
-been instantiated when this injection will take place.*
+After **init** has finished executing, **run** method can be called, which will
+process the request with the help of the router. After the route has been fully
+processed, and user code has finished executing, **send** method must be called
+on the Response class.
 
 ## 6 Config
 
