@@ -262,7 +262,9 @@ framework process, as well as provide the user the possibility to run arbitrary
 code in the application process.
 
 Hooks component must expose itself as a service to the Pimple\Container DIC, and
-consists of only one class, the SlaxWeb\Hooks\Hooks.
+consists of the following classes:
+* SlaxWeb\Hooks\Hooks
+* SlaxWeb\Hooks\Hook
 
 Hooks component is comprised of three main parts:
 * The loader, which loads user hook definitions
@@ -273,7 +275,14 @@ A Hook must have a unique name, otherwise it may lead to same user definitions
 get executed in two different points of the normal application execution. Same
 hook may however hold multiple user definitions. A user definition is a callable
 that gets executed, when the executor is called with the hook name as the
-parameter.
+parameter. If the callable returns anything else than null, this value will be
+returned to the caller of the hook executor. If multiple definitions return some
+values, then all values will be returned as an array.
+
+The executor will create an array with an instance of itself and the received
+parameters, and inject this into the hook definition. The hook definition may
+call a Hooks class method, that will stop further execution of hook definitions
+for that particular hook.
 
 The Hook component must also log every action with the logger that must be
 provided to it at instantiation.
