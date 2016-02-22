@@ -32,6 +32,7 @@ documentation or source for further reading.
     * [The container](#82-the-container)
     * [The executor](#83-the-executor)
 * [Router](#9-router)
+* [How the core fits together](#10-how-the-core-fits-together)
 
 ## 1 Requirements
 
@@ -393,4 +394,4 @@ provided to it at instantiation.
 
 For a chart how the core components fit together, please refer to the image
 bellow:
-![Core Framework Components Flow Chart](https://drive.google.com/file/d/0BzdSNrNIyFK5SjIzVDNhQURHbkU/view?usp=sharing)
+![Core Framework Components Flow Chart](https://b241904db566ada16b7332445fadef7988ea53d3.googledrive.com/secure/ABCTMEg_NJNPp15oYV6hgqT1ncR4HfxYnFr4lEVjn3Kr8zyOVroiDkbCg1PJGJ_J1b5gq1j_K4k13h6j-jjXdjfaWbzrS-tYcy9G0waV9rVBG0ZsF-JCuPNTUDxd1czh24kplW5Jy-zlASC06THKUFWgVLxzUpcN8FdtlrD0qK2GVA1sGy7L3w_3bwC-5FmkUYYJCvdjrMZWp7nz3ZX2eeLoYxWQFHSIfVJIdERuZJXnPbCF5UuOV2zUlQsnvvEOxPmTOeTF9OwvzC45fOGitWmM8AddGTStEm9KDey0j5d1-WbChy2VwQ960exMxvH6wLFoGhVdbgKabb84GFCpRgF_0LOfgtMLtNslpxt467cGnFfOY5R1kL0nlqmMMtpPHF-V-e3-3_t3x0FdiKFd0m6sPONKEkapYjKXF9t681RVUkANcoLBjdfkOliWx0fRvf2Ibz-I9ZuZhgqfGkxAD22uhbtuhzTX6_Q1VlGpvL1-hVuc0B_O_vuIEgI51AgIPP6BkPp--O6AEnD2gO38lbg6NXuMioIjgrDVMLh02AH50TlQEghPZFlAlMxnUBIeyVkumXGBNP9w/host/0BzdSNrNIyFK5emJ5NTVIbW9VUUk/flow.png)
