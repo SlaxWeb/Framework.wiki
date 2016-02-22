@@ -9,6 +9,30 @@ use other, ready components, as well as those self written. Those components
 will not get a full description in this document, but will provide links to
 documentation or source for further reading.
 
+## 0 Table of Contents
+
+* [Requirements](#1-requirements)
+* [Installation and configurability/scalability](#2-installation-and-configurabilityscalability)
+    * [Framework components](#21-framework-components)
+* [Dependency Injection Container Pattern](#3-dependency-injection-container-pattern)
+* [MVC is preferred, but not required](#4-mvc-is-referred-but-not-required)
+* [Bootstrap](#5-bootstrap)
+* [Config](#6-config)
+    * [SlaxWeb\Config\Handler](#61-slaxwebconfighandler)
+    * [SlaxWeb\Config\HandlerInterface](#62-slaxwebconfigconfighandlerinterface)
+    * [SlaxWeb\Config\*Handler](#63-slaxwebconfighandler)
+        * [SlaxWeb\Config\PhpHandler](#631-slaxwebconfigphphandler)
+        * [SlaxWeb\Config\YamlHandler](#632-slaxwebconfigyamlhandler)
+        * [Slaxweb\Config\XmlHandler](#633-slaxwebconfigxmlhandler)
+    * [SlaxWeb\Config\Container](#64-slaxwebconfigcontainer)
+    * [SlaxWeb\Config\ServiceProvider](#65-slaxwebconfigserviceprovider)
+* [Logger](#7-logger)
+* [Hooks](#8-hooks)
+    * [The loader](#81-the-loader)
+    * [The container](#82-the-container)
+    * [The executor](#83-the-executor)
+* [Router](#9-router)
+
 ## 1 Requirements
 
 The framework has the following requirements:
