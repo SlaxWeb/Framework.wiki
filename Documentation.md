@@ -130,21 +130,21 @@ this functionality must be exposed to the DIC through a provider which
 implements the Pimple\ServiceProviderInterface.
 
 The Config component provides the following abstract classes:
-* SlaxWeb\Config\ConfigHandler
+* SlaxWeb\Config\Handler
 
 The following interfaces:
-* SlaxWeb\Config\ConfigHandlerInterface
+* SlaxWeb\Config\HandlerInterface
 
 And the following classes:
-* SlaxWeb\Config\Config
-* SlaxWeb\Config\PhpConfigHandler
-* SlaxWeb\Config\YamlConfigHandler
-* SlaxWeb\Config\XmlConfigHandler
-* SlaxWeb\Config\ConfigProvider
+* SlaxWeb\Config\Container
+* SlaxWeb\Config\PhpHandler
+* SlaxWeb\Config\YamlHandler
+* SlaxWeb\Config\XmlHandler
+* SlaxWeb\Config\ServiceProvider
 
 Please refer to the **config-uml.png** image.
 
-### 6.1 Slaxweb\ConfigHandler
+### 6.1 Slaxweb\Config\Handler
 
 The abstract class defines the following methods:
 * load
@@ -162,12 +162,12 @@ The other methods are defined in the abstract class, as they will mostly have
 the same functionality. Should a specific handler require specific operation, it
 must override those methods.
 
-### 6.2 SlaxWeb\Config\ConfigHandlerInterface
+### 6.2 SlaxWeb\Config\HandlerInterface
 
-The Slaxweb\ConfigHandlerInterface defines all the methods that are found in the
-SlaxWeb\Config\ConfigHandler abstract class. The Config class also type hints to
-this interface, so all configuration handlers must implement it, either directly
-or through the extension of the SlaxWeb\Config\ConfigHandler abstract class.
+The Slaxweb\HandlerInterface defines all the methods that are found in the
+SlaxWeb\Config\Handler abstract class. The Config class also type hints to this
+interface, so all configuration handlers must implement it, either directly or
+through the extension of the SlaxWeb\Config\Handler abstract class.
 
 The handler interface class also provides the following constants:
 * **CONFIG_LOADED** - when the configuration is successfully loaded and parsed
@@ -177,59 +177,57 @@ error occured while parsing
 not exist
 
 The above constants are used as return values in the
-SlaxWeb\Config\ConfigHandler **load** method.
+SlaxWeb\Config\Handler **load** method.
 
-### 6.3 SlaxWeb\Config\\\*ConfigHandler
+### 6.3 SlaxWeb\Config\\\*Handler
 
-The SlaxWeb\Config\\\*ConfigHandler classes must extend the
-SlaxWeb\Config\ConfigHandler abstract class, which implements the
-Slaxweb\ConfigHandlerInterface, because the SlaxWeb\Config\Config class depends
+The SlaxWeb\Config\\\*Handler classes must extend the
+SlaxWeb\Config\Handler abstract class, which implements the
+Slaxweb\HandlerInterface, because the SlaxWeb\Config\Container class depends
 on a class that implements this interface to provide methods for manipulating
 configuration values.
 
 Additional class properties:
 * \_configValues - array
 
-#### 6.3.1 SlaxWeb\Config\PhpConfigHandler
+#### 6.3.1 SlaxWeb\Config\PhpHandler
 
-The SlaxWeb\Config\PhpConfigHandler simply requires the configuration file it
-receives as input to the **load** method. After the file has been loaded, it
-must parse all the configuration values, and store them in the \_configValues
-property.
+The SlaxWeb\Config\PhpHandler simply requires the configuration file it receives
+as input to the **load** method. After the file has been loaded, it must parse
+all the configuration values, and store them in the \_configValues property.
 
-#### 6.3.2 SlaxWeb\Config\YamlConfigHandler
+#### 6.3.2 SlaxWeb\Config\YamlHandler
 
-The SlaxWeb\Config\YamlConfigHandler depends on the Symfony\Component\Yaml\Yaml
-class and uses it to parse the Yaml configuration files. Since the
+The SlaxWeb\Config\YamlHandler depends on the Symfony\Component\Yaml\Yaml class
+and uses it to parse the Yaml configuration files. Since the
 Symfony\Component\Yaml\Yaml provides only static methods, an instance of it can
-not be injected into the SlaxWeb\Config\YamlConfigHandler. Instead the handler
-must check for availability of the Symfony\Component\Yaml\Yaml class, and throw
-an exception if it is not available.
+not be injected into the SlaxWeb\Config\YamlHandler. Instead the handler must
+check for availability of the Symfony\Component\Yaml\Yaml class, and throw an
+exception if it is not available.
 
 The **load** method of the handler reads the contents of the provided file, and
 forwards it to the **\_parse** method, where the Symfony\Component\Yaml\Yaml
 class parses the contents, and assigns it to the **\_configValues** property.
 
-#### 6.3.3 SlaxWeb\Config\XmlConfigHandler
+#### 6.3.3 SlaxWeb\Config\XmlHandler
 
-The SlaxWeb\Config\XmlConfigHandler depends on the
-Desperado\XmlBundle\Model\XmlReader class, and uses it to parse the XML
-configuration files. An instance of the XML service class must be injected into
-the handler.
+The SlaxWeb\Config\XmlHandler depends on the Desperado\XmlBundle\Model\XmlReader
+class, and uses it to parse the XML configuration files. An instance of the XML
+service class must be injected into the handler.
 
 The **load** method reads the contents of the received file, and passes it on
 to the **\_parse** method, which then uses the
 Desperado\XmlBundle\Model\XmlReader class to parse it, and store the parsed
 values into the **\_configValues** property.
 
-### 6.4 SlaxWeb\Config\Config
+### 6.4 SlaxWeb\Config\Container
 
-The SlaxWeb\Config\Config class depends on a configuration handler class that
-implements the SlaxWeb\Config\ConfigHandlerInterface, which defines method for
+The SlaxWeb\Config\Container class depends on a configuration handler class that
+implements the SlaxWeb\Config\HandlerInterface, which defines method for
 loading, retrieving, setting, and removing of configuration values.
 
-The SlaxWeb\Config\Config class must provide **ArrayAccess** functionality, as
-it is the primary way of getting, setting, and removing configuration values
+The SlaxWeb\Config\Container class must provide **ArrayAccess** functionality,
+as it is the primary way of getting, setting, and removing configuration values
 from the handler.
 
 Along with ArrayAccess it also provides the following method:
@@ -241,32 +239,34 @@ And the following properties:
 The **load** method simply forwards to the handlers **load** method, and it must
 receive the configuration file name.
 
-When the SlaxWeb\Config\Config class is instantiated, it must receive the
+When the SlaxWeb\Config\Container class is instantiated, it must receive the
 absolute path to the configuration files, as it will use this path throughout
 the runtime to read and parse those configuration files.
 
-The SlaxWeb\Config\Config class also provides the constants for the Provider and
-Factory input, so the correct configuration handler is instantiated:
+The SlaxWeb\Config\Container class also provides the constants for the Provider
+and Factory input, so the correct configuration handler is instantiated:
 * **PHP_CONFIG_HANDLER**
 * **XML_CONFIG_HANDLER**
 * **YAML_CONFIG_HANDLER**
 
-### 6.5 SlaxWeb\Config\ConfigProvider
+### 6.5 SlaxWeb\Config\ServiceProvider
 
-The Config component must also provide a SlaxWeb\Config\ConfigProvider, the one
+The Config component must also provide a SlaxWeb\Config\ServiceProvider, the one
 that glues everything together, and exposes the component to the DIC. The
-ConfigProvider defines the following services:
+ServiceProvider defines the following services:
 * config.service
 * configHandler.service
 
 The *configHandler.service* defines the correct configuration handler, based on
 the *configHandler* container property which must be defined prior to this
 service being used. This service is in use by the *config.service*, as it
-injects the object returned by this service to the SlaxWeb\Config\Config class.
+injects the object returned by this service to the SlaxWeb\Config\Container
+class.
 
 The *configResourceLocation* container property must also be set prior to using
-the *config.service*, as it is used when instantiation the SlaxWeb\Config\Config
-class. It must hold a valid path to the configuration resource location.
+the *config.service*, as it is used when instantiation the
+SlaxWeb\Config\Container class. It must hold a valid path to the configuration
+resource location.
 
 ## 7 Logger
 
@@ -287,7 +287,7 @@ code in the application process.
 
 Hooks component must expose itself as a service to the Pimple\Container DIC, and
 consists of the following classes:
-* SlaxWeb\Hooks\Hooks
+* SlaxWeb\Hooks\Container
 * SlaxWeb\Hooks\Hook
 
 Hooks component is comprised of three main parts:
@@ -329,22 +329,22 @@ the container, and calls the callable one after another, in a FIFO fashion.
 
 ## 9 Router
 
-The router is probably one of the most important components of the whole
-framework, due to its role. Without the router, an incoming request could not be
-handled by the right user code, and this is exactly what the Router component
-does. Routes the incoming request to the correct user code, with the Request and
-the Response classes.
+The Router is one of the most important components of the whole framework, due
+to its role. Without the router, an incoming request could not be handled by the
+right user code, and this is exactly what the Router component does. Routes the
+incoming request to the correct user code, with the Request and the Response
+classes.
 
-The Route component re-uses the \Symfony\Component\HttpFoundation component,
+The Router component re-uses the \Symfony\Component\HttpFoundation component,
 more specifically, its Request and Response classes. The Router must receive
 both classes as dependency when instantiating the main Router class, as it uses
 the data provided by the Request class to successfully identify the incoming
 request and successfully route it.
 
-The Route class provides a method for loading new routes into the router, which
-stores said routes in an internal protected property. The router then processes
-the request, and tries to match it with those defined routes. The routes require
-the following data:
+The \SlaxWeb\Router\Route class provides a method for loading new routes into
+the Router, which stores said routes in an internal protected property. The
+Router then processes the request, and tries to match it with those defined
+routes. The routes require the following data:
 * URI exact name or regular expression
 * Request method(GET, POST, PUT, DELETE, CLI, ANY)
 * Action - callable
