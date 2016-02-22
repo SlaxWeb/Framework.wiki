@@ -388,3 +388,9 @@ The Router also defines the following Hooks points:
 
 The Router component must also log every action with the logger that must be
 provided to it at instantiation.
+
+## 10 How the core fits together
+
+For a chart how the core components fit together, please refer to the image
+bellow:
+![Core Framework Components Flow Chart](https://drive.google.com/file/d/0BzdSNrNIyFK5SjIzVDNhQURHbkU/view?usp=sharing)
