@@ -36,4 +36,5 @@ contribution is more than welcome!
         * [The container](Documentation#82-the-container)
         * [The executor](Documentation#83-the-executor)
     * [Router](Documentation#9-router)
+    * [How the core fits together](Documentation#10-how-the-core-fits-together)
 * [Coding Style](Coding-Style)
