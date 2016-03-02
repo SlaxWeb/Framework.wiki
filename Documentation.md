@@ -336,19 +336,57 @@ right user code, and this is exactly what the Router component does. Routes the
 incoming request to the correct user code, with the Request and the Response
 classes.
 
-The Router component re-uses the \Symfony\Component\HttpFoundation component,
-more specifically, its Request and Response classes. The Router must receive
-both classes as dependency when instantiating the main Router class, as it uses
-the data provided by the Request class to successfully identify the incoming
-request and successfully route it.
+The Router component re-uses the **Symfony\Component\HttpFoundation** component,
+more specifically, its **Request** and **Response** classes. The Route class
+must receive both classes as dependency when instantiating, as it uses the data
+provided by the Request class to successfully identify the incoming request and
+route it.
 
-The \SlaxWeb\Router\Route class provides a method for loading new routes into
-the Router, which stores said routes in an internal protected property. The
-Router then processes the request, and tries to match it with those defined
-routes. The routes require the following data:
+The Router component provides the following classes:
+* Route
+* Container
+* Request
+* Processor
+
+### 9.1 Route
+
+The **SlaxWeb\Router\Route** class is used to define a Route and it must hold
+the following data:
 * URI exact name or regular expression
 * Request method(GET, POST, PUT, DELETE, CLI, ANY)
 * Action - callable
+
+It must provide magic **__get** and magic **__set** methods, for setting and
+retrieval of Route definitions.
+
+### 9.2 Container
+
+The **SlaxWeb\Router\Container** class provides a method for loading new Routes
+into the Container, which stores said Routes in an internal protected property.
+The Route must be of type **SlaxWeb\Router\Route**. The container must also
+provide a method to retrieve Routes from the internal protected property.
+
+### 9.3 Request
+
+The **SlaxWeb\Router\Request** class is a child of the
+**Symfony\Component\HttpFoundation\Request**, only to provide extra
+functionality to add more query parameters into the **Request** object, if the
+Router finds more parameters in the URI. It must provide an **addQuery** method
+which must accept an array of the query parameters.
+
+### 9.4 Processor
+
+The **SlaxWeb\Router\Processor** class is responsible for finding the correct
+route definition for retrieved request through URI matching. In order to achieve
+this it depends on the following classes:
+* Container
+* Request
+
+Along with the above classes it also depends on the
+**Symfony\Component\HttpFoundation\Response** class, but not directly, it
+requires it only so it can forward it to the user definition, where the user
+code has to set it's response data, as the Framework will print it out from this
+class object at the end of execution.
 
 URI matching is always done with regular expressions, and ^(regex start of
 string), and $(regex end of string) are automatically inserted into the URI part
@@ -369,12 +407,17 @@ The **[:named:]** element does the same as **[:params:]**, except that when the
 matching string is split by forward slashes, every odd item is the name of the
 parameter, and every even item is the value of the parameter.
 
-If the URI part of the route matches the URI part of the Request, the Router
-checks if the Request method is the same as in the route definition. If those do
-not match, then that route is not a complete match, and must not be executed.
+The parameters from **[:named:]** are to be directly injected into the
+**Request** object, but the **[:params:]** parameters need to be injected as the
+whole array into query parameters with the key name *parameters*.
 
-When a perfect match is found, the callable of that route gets executed. If no
-match was found, then the Router tries to locate a special reserved route,
+If the URI part of the route matches the URI part of the Request, the Processor
+checks if the Request method is the same as in the route definition. If those do
+not match, then that Route is not a complete match, and must not be executed.
+But the next one in line must be checked.
+
+When a perfect match is found, the callable of that Route gets executed. If no
+match was found, then the Processor tries to locate a special reserved route,
 that displays the 404 error page. This special reserved route can not be set by
 a normal addition to the Router, but must be done through a special method.
 
@@ -394,4 +437,4 @@ provided to it at instantiation.
 
 For a chart how the core components fit together, please refer to the image
 bellow:
-![Core Framework Components Flow Chart](https://b241904db566ada16b7332445fadef7988ea53d3.googledrive.com/secure/ABCTMEg_NJNPp15oYV6hgqT1ncR4HfxYnFr4lEVjn3Kr8zyOVroiDkbCg1PJGJ_J1b5gq1j_K4k13h6j-jjXdjfaWbzrS-tYcy9G0waV9rVBG0ZsF-JCuPNTUDxd1czh24kplW5Jy-zlASC06THKUFWgVLxzUpcN8FdtlrD0qK2GVA1sGy7L3w_3bwC-5FmkUYYJCvdjrMZWp7nz3ZX2eeLoYxWQFHSIfVJIdERuZJXnPbCF5UuOV2zUlQsnvvEOxPmTOeTF9OwvzC45fOGitWmM8AddGTStEm9KDey0j5d1-WbChy2VwQ960exMxvH6wLFoGhVdbgKabb84GFCpRgF_0LOfgtMLtNslpxt467cGnFfOY5R1kL0nlqmMMtpPHF-V-e3-3_t3x0FdiKFd0m6sPONKEkapYjKXF9t681RVUkANcoLBjdfkOliWx0fRvf2Ibz-I9ZuZhgqfGkxAD22uhbtuhzTX6_Q1VlGpvL1-hVuc0B_O_vuIEgI51AgIPP6BkPp--O6AEnD2gO38lbg6NXuMioIjgrDVMLh02AH50TlQEghPZFlAlMxnUBIeyVkumXGBNP9w/host/0BzdSNrNIyFK5emJ5NTVIbW9VUUk/flow.png)
+![Core Framework Components Flow Chart](https://www.dropbox.com/s/71xmn44tan0k5xb/flow.png?raw=1)
