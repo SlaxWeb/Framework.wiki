@@ -32,6 +32,10 @@ documentation or source for further reading.
     * [The container](#82-the-container)
     * [The executor](#83-the-executor)
 * [Router](#9-router)
+    * [Route](#91-route)
+    * [Container](#92-container)
+    * [Request](#93-request)
+    * [Processor](#94-processor)
 * [How the core fits together](#10-how-the-core-fits-together)
 
 ## 1 Requirements
