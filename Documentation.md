@@ -352,6 +352,10 @@ The Router component provides the following classes:
 * Request
 * Processor
 
+The Processor and Container classes must log every action, for a more detailed
+list on what needs to be logged, please refer to the section of each class
+below.
+
 ### 9.1 Route
 
 The **SlaxWeb\Router\Route** class is used to define a Route and it must hold
@@ -370,6 +374,10 @@ into the Container, which stores said Routes in an internal protected property.
 The Route must be of type **SlaxWeb\Router\Route**. The container must also
 provide a method to retrieve Routes from the internal protected property.
 
+The Container must log in the *INFO* log level when it is initialized, and when
+a Route is added, with all the parameters of the Route. When an Exception is
+thrown, it must also log in the *ERROR* log level.
+
 ### 9.3 Request
 
 The **SlaxWeb\Router\Request** class is a child of the
@@ -385,12 +393,9 @@ route definition for retrieved request through URI matching. In order to achieve
 this it depends on the following classes:
 * Container
 * Request
-
-Along with the above classes it also depends on the
-**Symfony\Component\HttpFoundation\Response** class, but not directly, it
-requires it only so it can forward it to the user definition, where the user
-code has to set it's response data, as the Framework will print it out from this
-class object at the end of execution.
+* Config
+* Hooks
+* Logger
 
 URI matching is always done with regular expressions, and ^(regex start of
 string), and $(regex end of string) are automatically inserted into the URI part
@@ -420,22 +425,22 @@ checks if the Request method is the same as in the route definition. If those do
 not match, then that Route is not a complete match, and must not be executed.
 But the next one in line must be checked.
 
-When a perfect match is found, the callable of that Route gets executed. If no
-match was found, then the Processor tries to locate a special reserved route,
-that displays the 404 error page. This special reserved route can not be set by
-a normal addition to the Router, but must be done through a special method.
+When a perfect match is found, the callable of that Route is returned to the
+caller. If no match is found, then the Processor must throw an Exception.
 
 The Router also defines the following Hooks points:
 * router.before.init
 * router.after.init
 * router.before.process
 * router.after.process
-* router.before.routeExecute
-* router.after.routeExecute
-* router.error.routeNotFound
+* router.matchFound
 
-The Router component must also log every action with the logger that must be
-provided to it at instantiation.
+The Processor class must log to the *INFO* log level when it is initialized,
+when a Request is received for processing, when a Route match is found, and when
+the route has finished executing. It must log to *DEBUG* level with debug
+information when it receives the Request, when the Route did not match. The
+Processor must also log to the *ERROR* log level when no Route could be matched
+to the Request.
 
 ## 10 How the core fits together
 
