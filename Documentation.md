@@ -21,6 +21,7 @@ documentation or source for further reading.
 * [Bootstrap](#6-bootstrap)
     * [Service Provider](#61-service-provider)
     * [Executing user code](#62-executing-user-code)
+    * [Handling Route Not Found](#63-route-not-found)
 * [Config](#7-config)
     * [SlaxWeb\Config\Handler](#71-slaxwebconfighandler)
     * [SlaxWeb\Config\HandlerInterface](#72-slaxwebconfigconfighandlerinterface)
@@ -195,6 +196,13 @@ the Response object along with the Request object to the user code. After the
 route definition(user code) has finished executing, the **run** method must
 return the Response object to the caller, which must call the **send** method on
 it, to send the response back to the requester.
+
+### 6.3 Handling Route Not Found
+
+The Router will throw the *RouteNotFoundException* when no matching Route is
+found and when the *404RouteNotFound* route is also not found. In such case, the
+Application class must add an error message to the Response class, and return it
+to the caller normally.
 
 ## 7 Config
 
@@ -437,6 +445,11 @@ the following data:
 It must provide magic **__get** and magic **__set** methods, for setting and
 retrieval of Route definitions.
 
+The Route class also provides the **set404Route** method, which will set a 404
+error route with *404RouteNotFound* as the name. When a normal Route is being
+set, the setter must check that the Route does not hold the same name as the 404
+error route.
+
 ### 10.2 Container
 
 The **SlaxWeb\Router\Container** class provides a method for loading new Routes
@@ -496,7 +509,9 @@ not match, then that Route is not a complete match, and must not be executed.
 But the next one in line must be checked.
 
 When a perfect match is found, the callable of that Route is returned to the
-caller. If no match is found, then the Processor must throw an Exception.
+caller. If no match is found, then the Processor must try and locate the 404
+route, named *404RouteNotFound*, and return the callable of that Route. If the
+404 error route is not found, then it must raise the *RouteNotFoundException*.
 
 The Router also defines the following Hooks points:
 * router.before.init
