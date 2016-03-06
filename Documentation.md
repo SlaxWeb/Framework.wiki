@@ -16,27 +16,31 @@ documentation or source for further reading.
     * [Framework components](#21-framework-components)
 * [Dependency Injection Container Pattern](#3-dependency-injection-container-pattern)
 * [MVC is preferred, but not required](#4-mvc-is-referred-but-not-required)
-* [Bootstrap](#5-bootstrap)
-* [Config](#6-config)
-    * [SlaxWeb\Config\Handler](#61-slaxwebconfighandler)
-    * [SlaxWeb\Config\HandlerInterface](#62-slaxwebconfigconfighandlerinterface)
-    * [SlaxWeb\Config\*Handler](#63-slaxwebconfighandler)
-        * [SlaxWeb\Config\PhpHandler](#631-slaxwebconfigphphandler)
-        * [SlaxWeb\Config\YamlHandler](#632-slaxwebconfigyamlhandler)
-        * [Slaxweb\Config\XmlHandler](#633-slaxwebconfigxmlhandler)
-    * [SlaxWeb\Config\Container](#64-slaxwebconfigcontainer)
-    * [SlaxWeb\Config\ServiceProvider](#65-slaxwebconfigserviceprovider)
-* [Logger](#7-logger)
-* [Hooks](#8-hooks)
-    * [The loader](#81-the-loader)
-    * [The container](#82-the-container)
-    * [The executor](#83-the-executor)
-* [Router](#9-router)
-    * [Route](#91-route)
-    * [Container](#92-container)
-    * [Request](#93-request)
-    * [Processor](#94-processor)
-* [How the core fits together](#10-how-the-core-fits-together)
+* [Framework](#5-framework)
+    * [Directory Structure](#51-directory-structure)
+* [Bootstrap](#6-bootstrap)
+    * [Service Provider](#61-service-provider)
+    * [Executing user code](#62-executing-user-code)
+* [Config](#7-config)
+    * [SlaxWeb\Config\Handler](#71-slaxwebconfighandler)
+    * [SlaxWeb\Config\HandlerInterface](#72-slaxwebconfigconfighandlerinterface)
+    * [SlaxWeb\Config\*Handler](#73-slaxwebconfighandler)
+        * [SlaxWeb\Config\PhpHandler](#731-slaxwebconfigphphandler)
+        * [SlaxWeb\Config\YamlHandler](#732-slaxwebconfigyamlhandler)
+        * [Slaxweb\Config\XmlHandler](#733-slaxwebconfigxmlhandler)
+    * [SlaxWeb\Config\Container](#74-slaxwebconfigcontainer)
+    * [SlaxWeb\Config\ServiceProvider](#75-slaxwebconfigserviceprovider)
+* [Logger](#8-logger)
+* [Hooks](#9-hooks)
+    * [The loader](#91-the-loader)
+    * [The container](#92-the-container)
+    * [The executor](#93-the-executor)
+* [Router](#10-router)
+    * [Route](#101-route)
+    * [Container](#102-container)
+    * [Request](#103-request)
+    * [Processor](#104-processor)
+* [How the core fits together](#11-how-the-core-fits-together)
 
 ## 1 Requirements
 
@@ -92,7 +96,65 @@ CRUD, and Login components are to be developed for the MVC pattern.
 
 The Framework must also provide the MVC directory structure upon installation.
 
-## 5 Bootstrap
+## 5 Framework
+
+While the Framework component does not do much work on its own per se, it is the
+essential and main component of the whole SlaxWeb/Framework. The Framework
+component defines the basic directory structure, provides the *composer.json*
+where additional packages for installations are defined.
+
+The Framework component also provides the **index.php** file, which is the only
+entry point in the whole SlaxWeb/Framework for all requests. The index.php file
+requires the composer autoloader, instantiates the Bootstrap Application class.
+It then proceeds by registering the following providers:
+* SlaxWeb\Config\Service\Provider
+* SlaxWeb\Logger\Service\Provider
+* SlaxWeb\Hooks\Service\Provider
+* SlaxWeb\Router\Service\Provider
+* SlaxWeb\Bootstrap\Service\Provider
+
+After all providers of the core components have been registered, the index.php
+file will initialize the Application class an execute the application through
+the Bootstrap component.
+
+### 5.1 Directory Structure
+
+The originally provided directory structure is not enforced, and the user can
+switch to his or her directory structure, should it be preferred. Although the
+SlaxWeb/Framework can require components in the future that will require that
+exact directory structure. Some directories also have associated top level
+namespaces, so that every class positioned into that directory, can be
+autoloaded with composer, if it uses that top level namespace.
+
+The directory structure:
+* **app** - user application directory
+    * **Cache** - Cache directory, not currently in use, can be freely used for
+    caching
+    * **Config** - Configuration directory, used for storing configuration
+    files, Framework uses this directory as primary configuration dir, do not
+    remove
+    * **Controller** - Controllers directory, can be used for MVC style
+    controllers. *Controller\\* top level namespace is autoloaded from this
+    directory
+    * **Hooks** - Hooks directory, used for storing Hook definitions. *Hooks\\*
+    top level namespace is autoloaded from this directory
+    * **Library** - Libraries directory, used for user libraries. *Library\\*
+    top level namespace is autoloaded from this directory
+    * **Model** - Models directory, can be used for MVC style models. *Model\\*
+    top level namespace is autoloaded from this directory
+    * **Provider** - Providers directory, here DIC providers can be defined.
+    *Provider\\* top level namespace is autoloaded from this directory
+    * **Template** - Templates directory, can be used for Template files
+    * **View** - Views directory, can be used for the MVC style view classes.
+    *View\\* top level namespace is autoloaded from this directory
+* **public** - public directory which should be set up as document root for this
+applications virtual host
+    * **css** - prepared directory for CSS files
+    * **img** - prepared directory for image files
+    * **js** - prepared directory for JavaScript files
+* **vendor** - composer package install directory
+
+## 6 Bootstrap
 
 Bootstrap is the main component of the framework, and it must also extend the
 Pimple DIC. The bootstrap is responsible for starting the user application, with
@@ -103,30 +165,38 @@ providers, routes, user hook definitions, and most importantly, the
 configuration files.
 
 To satisfy the above description, the Bootstrap component will be comprised of
-following classes and files:
-* SlaxWeb\Application class
-* index.php
+following classes:
+* SlaxWeb\Bootstrap\Application
+* SlaxWeb\Bootstrap\Service\Provider
 
-When the bootstrap package is installed, it must copy the main index.php to the
-public directory. The index.php file requires the composer autoloader, and sets
-all required properties in to the DIC, and instantiates the Application class.
-It then proceeds by registering the following providers:
-* SlaxWeb\Config\ServiceProvider
-* SlaxWeb\Logger\ServiceProvider
-* SlaxWeb\Hooks\ServiceProvider
-* SlaxWeb\Router\ServiceProvider
+The Application class must be extended from the Pimple\Container in order to
+provide DIC functionality. It must also provide an **init** method which will
+initiate the application, by retrieving the required components:
+* **Config**
+* **Hooks**
+* **Router**
+* **Logger**
 
-It is important that all required properties and services are set, prior to
-calling the **init** method of the Application class. The **init** method, loads
-all the required configuration files, hook definitions, and registers all other
-providers with the DIC.
+### 6.1 Service Provider
 
-After **init** has finished executing, **run** method can be called, which will
-process the request with the help of the router. After the route has been fully
-processed, and user code has finished executing, **send** method must be called
-on the Response class.
+The Service provider can be registered only after the main Application class has
+already been initialized, and as such, the Service Provider provides only
+definitions for instantiating the Request and Response classes of the
+**Symfony\Component\HttpFoundation**.
 
-## 6 Config
+### 6.2 Executing user code
+
+The Application class provides an **run** method, which processes the Request
+with the help of the Router component, which returns it the user code, or raises
+an exception, if no route matches the Request. To achieve this, the Router and
+the Bootstrap components both rely on the **Symfony\Component\HttpFoundation**
+package. The Router requires the Request object, and the Bootstrap forwards
+the Response object along with the Request object to the user code. After the
+route definition(user code) has finished executing, the **run** method must
+return the Response object to the caller, which must call the **send** method on
+it, to send the response back to the requester.
+
+## 7 Config
 
 Config component of the Framework is one of the main components, and is required
 for the Framework to function. The Config module must provide the *ArrayAccess*
@@ -149,7 +219,7 @@ And the following classes:
 
 Please refer to the **config-uml.png** image.
 
-### 6.1 Slaxweb\Config\Handler
+### 7.1 Slaxweb\Config\Handler
 
 The abstract class defines the following methods:
 * load
@@ -167,7 +237,7 @@ The other methods are defined in the abstract class, as they will mostly have
 the same functionality. Should a specific handler require specific operation, it
 must override those methods.
 
-### 6.2 SlaxWeb\Config\HandlerInterface
+### 7.2 SlaxWeb\Config\HandlerInterface
 
 The Slaxweb\HandlerInterface defines all the methods that are found in the
 SlaxWeb\Config\Handler abstract class. The Config class also type hints to this
@@ -184,7 +254,7 @@ not exist
 The above constants are used as return values in the
 SlaxWeb\Config\Handler **load** method.
 
-### 6.3 SlaxWeb\Config\\\*Handler
+### 7.3 SlaxWeb\Config\\\*Handler
 
 The SlaxWeb\Config\\\*Handler classes must extend the
 SlaxWeb\Config\Handler abstract class, which implements the
@@ -195,13 +265,13 @@ configuration values.
 Additional class properties:
 * \_configValues - array
 
-#### 6.3.1 SlaxWeb\Config\PhpHandler
+#### 7.3.1 SlaxWeb\Config\PhpHandler
 
 The SlaxWeb\Config\PhpHandler simply requires the configuration file it receives
 as input to the **load** method. After the file has been loaded, it must parse
 all the configuration values, and store them in the \_configValues property.
 
-#### 6.3.2 SlaxWeb\Config\YamlHandler
+#### 7.3.2 SlaxWeb\Config\YamlHandler
 
 The SlaxWeb\Config\YamlHandler depends on the Symfony\Component\Yaml\Yaml class
 and uses it to parse the Yaml configuration files. Since the
@@ -214,7 +284,7 @@ The **load** method of the handler reads the contents of the provided file, and
 forwards it to the **\_parse** method, where the Symfony\Component\Yaml\Yaml
 class parses the contents, and assigns it to the **\_configValues** property.
 
-#### 6.3.3 SlaxWeb\Config\XmlHandler
+#### 7.3.3 SlaxWeb\Config\XmlHandler
 
 The SlaxWeb\Config\XmlHandler depends on the Desperado\XmlBundle\Model\XmlReader
 class, and uses it to parse the XML configuration files. An instance of the XML
@@ -225,7 +295,7 @@ to the **\_parse** method, which then uses the
 Desperado\XmlBundle\Model\XmlReader class to parse it, and store the parsed
 values into the **\_configValues** property.
 
-### 6.4 SlaxWeb\Config\Container
+### 7.4 SlaxWeb\Config\Container
 
 The SlaxWeb\Config\Container class depends on a configuration handler class that
 implements the SlaxWeb\Config\HandlerInterface, which defines method for
@@ -254,7 +324,7 @@ and Factory input, so the correct configuration handler is instantiated:
 * **XML_CONFIG_HANDLER**
 * **YAML_CONFIG_HANDLER**
 
-### 6.5 SlaxWeb\Config\ServiceProvider
+### 7.5 SlaxWeb\Config\ServiceProvider
 
 The Config component must also provide a SlaxWeb\Config\ServiceProvider, the one
 that glues everything together, and exposes the component to the DIC. The
@@ -273,7 +343,7 @@ the *config.service*, as it is used when instantiation the
 SlaxWeb\Config\Container class. It must hold a valid path to the configuration
 resource location.
 
-## 7 Logger
+## 8 Logger
 
 The Logger is also one of the bare minimum components required for normal
 operation of the Framework. While it may not provide any functionality that is
@@ -283,7 +353,7 @@ SlaxWeb will not provide any special functionality for a logger, but just reuse
 the Monolog logger. The Logger component only provides a service provider, that
 will expose it to the DIC.
 
-## 8 Hooks
+## 9 Hooks
 
 The Hooks component is also one of the main components of the SlaxWeb\Framework,
 it provides functionality for executing arbitrary code, throughout the core
@@ -316,23 +386,23 @@ for that particular hook.
 The Hook component must also log every action with the logger that must be
 provided to it at instantiation.
 
-### 8.1 The loader
+### 9.1 The loader
 
 The loader is a method, that retrieves a user definition as input, and stores it
 in the protected property.
 
-### 8.2 The container
+### 9.2 The container
 
 The container is basically just an internal protected property that holds the
 hooks user definitions.
 
-### 8.3 The executor
+### 9.3 The executor
 
 The executor is a prepared method in the Hooks class, that takes the name of the
 hook as an input parameter, and it loads all user definitions for that hook from
 the container, and calls the callable one after another, in a FIFO fashion.
 
-## 9 Router
+## 10 Router
 
 The Router is one of the most important components of the whole framework, due
 to its role. Without the router, an incoming request could not be handled by the
@@ -356,7 +426,7 @@ The Processor and Container classes must log every action, for a more detailed
 list on what needs to be logged, please refer to the section of each class
 below.
 
-### 9.1 Route
+### 10.1 Route
 
 The **SlaxWeb\Router\Route** class is used to define a Route and it must hold
 the following data:
@@ -367,7 +437,7 @@ the following data:
 It must provide magic **__get** and magic **__set** methods, for setting and
 retrieval of Route definitions.
 
-### 9.2 Container
+### 10.2 Container
 
 The **SlaxWeb\Router\Container** class provides a method for loading new Routes
 into the Container, which stores said Routes in an internal protected property.
@@ -378,7 +448,7 @@ The Container must log in the *INFO* log level when it is initialized, and when
 a Route is added, with all the parameters of the Route. When an Exception is
 thrown, it must also log in the *ERROR* log level.
 
-### 9.3 Request
+### 10.3 Request
 
 The **SlaxWeb\Router\Request** class is a child of the
 **Symfony\Component\HttpFoundation\Request**, only to provide extra
@@ -386,7 +456,7 @@ functionality to add more query parameters into the **Request** object, if the
 Router finds more parameters in the URI. It must provide an **addQuery** method
 which must accept an array of the query parameters.
 
-### 9.4 Processor
+### 10.4 Processor
 
 The **SlaxWeb\Router\Processor** class is responsible for finding the correct
 route definition for retrieved request through URI matching. In order to achieve
@@ -442,7 +512,7 @@ information when it receives the Request, when the Route did not match. The
 Processor must also log to the *ERROR* log level when no Route could be matched
 to the Request.
 
-## 10 How the core fits together
+## 11 How the core fits together
 
 For a chart how the core components fit together, please refer to the image
 bellow:
