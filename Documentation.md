@@ -188,14 +188,15 @@ definitions for instantiating the Request and Response classes of the
 ### 6.2 Executing user code
 
 The Application class provides an **run** method, which processes the Request
-with the help of the Router component, which returns it the user code, or raises
+with the help of the Router component, which executes the user code, or raises
 an exception, if no route matches the Request. To achieve this, the Router and
 the Bootstrap components both rely on the **Symfony\Component\HttpFoundation**
 package. The Router requires the Request object, and the Bootstrap forwards
-the Response object along with the Request object to the user code. After the
-route definition(user code) has finished executing, the **run** method must
-return the Response object to the caller, which must call the **send** method on
-it, to send the response back to the requester.
+the Response object along with the Request object, and the Application object to
+the Dispatchers **dispatch** method. After the route definition(user code) has
+finished executing, the **run** method must return the Response object to the
+caller, which must call the **send** method on it, to send the response back to
+the requester.
 
 ### 6.3 Handling Route Not Found
 
@@ -475,7 +476,6 @@ The **SlaxWeb\Router\Dispatcher** class is responsible for finding the correct
 route definition for retrieved request through URI matching. In order to achieve
 this it depends on the following classes:
 * Container
-* Request
 * Config
 * Hooks
 * Logger
@@ -508,14 +508,17 @@ checks if the Request method is the same as in the route definition. If those do
 not match, then that Route is not a complete match, and must not be executed.
 But the next one in line must be checked.
 
-When a perfect match is found, the callable of that Route is returned to the
-caller. If no match is found, then the Dispatcher must try and locate the 404
-route, named *404RouteNotFound*, and return the callable of that Route. If the
-404 error route is not found, then it must raise the *RouteNotFoundException*.
+When a perfect match is found, the callable of that Route is executed. If no
+match is found, then the Dispatcher must try and locate the 404 route, named
+*404RouteNotFound*, and execute the callable of that Route. If the 404 error
+route is not found, then it must raise the *RouteNotFoundException*.
 
-The Dispatcher sends the Request object to the callable as the first parameter,
-any other input parameters received by the **dispatch** method are sent to the
-Route callable in the same order.
+The Dispatcher **dispatch** method requires the Request and Response objects of
+the **Symfony\Component\HttpFoundation** objects as the input parameters. The
+Request is used to find a matching Route definition, and is sent to the matching
+Route callable as the first parameter, following by the Response object. Any
+further input parameters are also sent to the callable, in the order they are
+received.
 
 The Router also defines the following Hooks points:
 * router.before.init
