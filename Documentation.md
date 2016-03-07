@@ -476,7 +476,6 @@ The **SlaxWeb\Router\Dispatcher** class is responsible for finding the correct
 route definition for retrieved request through URI matching. In order to achieve
 this it depends on the following classes:
 * Container
-* Config
 * Hooks
 * Logger
 
