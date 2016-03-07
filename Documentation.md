@@ -40,7 +40,7 @@ documentation or source for further reading.
     * [Route](#101-route)
     * [Container](#102-container)
     * [Request](#103-request)
-    * [Processor](#104-processor)
+    * [Dispatcher](#104-dispatcher)
 * [How the core fits together](#11-how-the-core-fits-together)
 
 ## 1 Requirements
@@ -428,9 +428,9 @@ The Router component provides the following classes:
 * Route
 * Container
 * Request
-* Processor
+* Dispatcher
 
-The Processor and Container classes must log every action, for a more detailed
+The Dispatcher and Container classes must log every action, for a more detailed
 list on what needs to be logged, please refer to the section of each class
 below.
 
@@ -469,9 +469,9 @@ functionality to add more query parameters into the **Request** object, if the
 Router finds more parameters in the URI. It must provide an **addQuery** method
 which must accept an array of the query parameters.
 
-### 10.4 Processor
+### 10.4 Dispatcher
 
-The **SlaxWeb\Router\Processor** class is responsible for finding the correct
+The **SlaxWeb\Router\Dispatcher** class is responsible for finding the correct
 route definition for retrieved request through URI matching. In order to achieve
 this it depends on the following classes:
 * Container
@@ -503,15 +503,19 @@ The parameters from **[:named:]** are to be directly injected into the
 **Request** object, but the **[:params:]** parameters need to be injected as the
 whole array into query parameters with the key name *parameters*.
 
-If the URI part of the route matches the URI part of the Request, the Processor
+If the URI part of the route matches the URI part of the Request, the Dispatcher
 checks if the Request method is the same as in the route definition. If those do
 not match, then that Route is not a complete match, and must not be executed.
 But the next one in line must be checked.
 
 When a perfect match is found, the callable of that Route is returned to the
-caller. If no match is found, then the Processor must try and locate the 404
+caller. If no match is found, then the Dispatcher must try and locate the 404
 route, named *404RouteNotFound*, and return the callable of that Route. If the
 404 error route is not found, then it must raise the *RouteNotFoundException*.
+
+The Dispatcher sends the Request object to the callable as the first parameter,
+any other input parameters received by the **dispatch** method are sent to the
+Route callable in the same order.
 
 The Router also defines the following Hooks points:
 * router.before.init
@@ -520,11 +524,11 @@ The Router also defines the following Hooks points:
 * router.after.process
 * router.matchFound
 
-The Processor class must log to the *INFO* log level when it is initialized,
+The Dispatcher class must log to the *INFO* log level when it is initialized,
 when a Request is received for processing, when a Route match is found, and when
 the route has finished executing. It must log to *DEBUG* level with debug
 information when it receives the Request, when the Route did not match. The
-Processor must also log to the *ERROR* log level when no Route could be matched
+Dispatcher must also log to the *ERROR* log level when no Route could be matched
 to the Request.
 
 ## 11 How the core fits together

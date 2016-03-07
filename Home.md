@@ -44,6 +44,6 @@ contribution is more than welcome!
         * [Route](Documentation#101-route)
         * [Container](Documentation#102-container)
         * [Request](Documentation#103-request)
-        * [Processor](Documentation#104-processor)
+        * [Dispatcher](Documentation#104-dispatcher)
     * [How the core fits together](Documentation#11-how-the-core-fits-together)
 * [Coding Style](Coding-Style)
