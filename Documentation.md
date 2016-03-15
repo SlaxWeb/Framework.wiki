@@ -22,6 +22,7 @@ documentation or source for further reading.
     * [Service Provider](#61-service-provider)
     * [Executing user code](#62-executing-user-code)
     * [Handling Route Not Found](#63-route-not-found)
+    * [Registering additional providers](#64-registering-additional-providers)
 * [Config](#7-config)
     * [SlaxWeb\Config\Handler](#71-slaxwebconfighandler)
     * [SlaxWeb\Config\HandlerInterface](#72-slaxwebconfigconfighandlerinterface)
@@ -204,6 +205,18 @@ The Router will throw the *RouteNotFoundException* when no matching Route is
 found and when the *404RouteNotFound* route is also not found. In such case, the
 Application class must add an error message to the Response class, and return it
 to the caller normally.
+
+### 6.4 Registering additional providers
+
+The Application class will inspect the configuration to determine if it should
+register any other providers. The configuration may provide a full list of
+classes that must be registered as providers, but the Application will **not**
+take care of loading those classes. They need to be loaded before or an
+autoloader must be provided, such as the *composer* autoloader.
+
+Configuration options and their data types:
+* **application.register.provider** - *boolean*
+* **application.providerList** -  *array*
 
 ## 7 Config
 
