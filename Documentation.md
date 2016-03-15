@@ -21,7 +21,7 @@ documentation or source for further reading.
 * [Bootstrap](#6-bootstrap)
     * [Service Provider](#61-service-provider)
     * [Executing user code](#62-executing-user-code)
-    * [Handling Route Not Found](#63-route-not-found)
+    * [Handling Route Not Found](#63-handling-route-not-found)
 * [Config](#7-config)
     * [SlaxWeb\Config\Handler](#71-slaxwebconfighandler)
     * [SlaxWeb\Config\HandlerInterface](#72-slaxwebconfigconfighandlerinterface)
