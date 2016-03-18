@@ -6,6 +6,8 @@ installing, to writing a simple application.
 
 ## Table of Contents
 * [1 Installation](#1-installation)
+    * [1.1 Nginx + PHP-FPM](#11-nginx--php-fpm)
+    * [1.2 Apache](#12-apache--mod_php)
 
 ## 1 Installation
 
