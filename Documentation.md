@@ -21,7 +21,8 @@ documentation or source for further reading.
 * [Bootstrap](#6-bootstrap)
     * [Service Provider](#61-service-provider)
     * [Executing user code](#62-executing-user-code)
-    * [Handling Route Not Found](#63-route-not-found)
+    * [Handling Route Not Found](#63-handling-route-not-found)
+    * [Registering additional providers](#64-registering-additional-providers)
 * [Config](#7-config)
     * [SlaxWeb\Config\Handler](#71-slaxwebconfighandler)
     * [SlaxWeb\Config\HandlerInterface](#72-slaxwebconfigconfighandlerinterface)
@@ -40,7 +41,7 @@ documentation or source for further reading.
     * [Route](#101-route)
     * [Container](#102-container)
     * [Request](#103-request)
-    * [Processor](#104-processor)
+    * [Dispatcher](#104-dispatcher)
 * [How the core fits together](#11-how-the-core-fits-together)
 
 ## 1 Requirements
@@ -188,14 +189,15 @@ definitions for instantiating the Request and Response classes of the
 ### 6.2 Executing user code
 
 The Application class provides an **run** method, which processes the Request
-with the help of the Router component, which returns it the user code, or raises
+with the help of the Router component, which executes the user code, or raises
 an exception, if no route matches the Request. To achieve this, the Router and
 the Bootstrap components both rely on the **Symfony\Component\HttpFoundation**
 package. The Router requires the Request object, and the Bootstrap forwards
-the Response object along with the Request object to the user code. After the
-route definition(user code) has finished executing, the **run** method must
-return the Response object to the caller, which must call the **send** method on
-it, to send the response back to the requester.
+the Response object along with the Request object, and the Application object to
+the Dispatchers **dispatch** method. After the route definition(user code) has
+finished executing, the **run** method must return the Response object to the
+caller, which must call the **send** method on it, to send the response back to
+the requester.
 
 ### 6.3 Handling Route Not Found
 
@@ -203,6 +205,18 @@ The Router will throw the *RouteNotFoundException* when no matching Route is
 found and when the *404RouteNotFound* route is also not found. In such case, the
 Application class must add an error message to the Response class, and return it
 to the caller normally.
+
+### 6.4 Registering additional providers
+
+The Application class will inspect the configuration to determine if it should
+register any other providers. The configuration may provide a full list of
+classes that must be registered as providers, but the Application will **not**
+take care of loading those classes. They need to be loaded before or an
+autoloader must be provided, such as the *composer* autoloader.
+
+Configuration options and their data types:
+* **application.register.provider** - *boolean*
+* **application.providerList** -  *array*
 
 ## 7 Config
 
@@ -428,9 +442,9 @@ The Router component provides the following classes:
 * Route
 * Container
 * Request
-* Processor
+* Dispatcher
 
-The Processor and Container classes must log every action, for a more detailed
+The Dispatcher and Container classes must log every action, for a more detailed
 list on what needs to be logged, please refer to the section of each class
 below.
 
@@ -469,14 +483,12 @@ functionality to add more query parameters into the **Request** object, if the
 Router finds more parameters in the URI. It must provide an **addQuery** method
 which must accept an array of the query parameters.
 
-### 10.4 Processor
+### 10.4 Dispatcher
 
-The **SlaxWeb\Router\Processor** class is responsible for finding the correct
+The **SlaxWeb\Router\Dispatcher** class is responsible for finding the correct
 route definition for retrieved request through URI matching. In order to achieve
 this it depends on the following classes:
 * Container
-* Request
-* Config
 * Hooks
 * Logger
 
@@ -503,15 +515,22 @@ The parameters from **[:named:]** are to be directly injected into the
 **Request** object, but the **[:params:]** parameters need to be injected as the
 whole array into query parameters with the key name *parameters*.
 
-If the URI part of the route matches the URI part of the Request, the Processor
+If the URI part of the route matches the URI part of the Request, the Dispatcher
 checks if the Request method is the same as in the route definition. If those do
 not match, then that Route is not a complete match, and must not be executed.
 But the next one in line must be checked.
 
-When a perfect match is found, the callable of that Route is returned to the
-caller. If no match is found, then the Processor must try and locate the 404
-route, named *404RouteNotFound*, and return the callable of that Route. If the
-404 error route is not found, then it must raise the *RouteNotFoundException*.
+When a perfect match is found, the callable of that Route is executed. If no
+match is found, then the Dispatcher must try and locate the 404 route, named
+*404RouteNotFound*, and execute the callable of that Route. If the 404 error
+route is not found, then it must raise the *RouteNotFoundException*.
+
+The Dispatcher **dispatch** method requires the Request and Response objects of
+the **Symfony\Component\HttpFoundation** objects as the input parameters. The
+Request is used to find a matching Route definition, and is sent to the matching
+Route callable as the first parameter, following by the Response object. Any
+further input parameters are also sent to the callable, in the order they are
+received.
 
 The Router also defines the following Hooks points:
 * router.before.init
@@ -520,11 +539,11 @@ The Router also defines the following Hooks points:
 * router.after.process
 * router.matchFound
 
-The Processor class must log to the *INFO* log level when it is initialized,
+The Dispatcher class must log to the *INFO* log level when it is initialized,
 when a Request is received for processing, when a Route match is found, and when
 the route has finished executing. It must log to *DEBUG* level with debug
 information when it receives the Request, when the Route did not match. The
-Processor must also log to the *ERROR* log level when no Route could be matched
+Dispatcher must also log to the *ERROR* log level when no Route could be matched
 to the Request.
 
 ## 11 How the core fits together
