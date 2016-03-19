@@ -14,6 +14,18 @@ contribution is more than welcome!
 
 ## Contents
 * [Getting Started](Getting-Started)
+    * [1 Installation](Getting-Starrted#1-installation)
+        * [1.1 Nginx + PHP-FPM](Getting-Starrted#11-nginx--php-fpm)
+        * [1.2 Apache](Getting-Starrted#12-apache--mod_php)
+    * [2 Creating routes](Getting-Starrted#2-creating-routes)
+        * [2.1 Create Route Collection Class](Getting-Starrted#21-create-route-collection-class)
+        * [2.2 Add some Route definitions](Getting-Starrted#22-add-some-route-definitions)
+        * [2.3 Loading Route Collection](Getting-Starrted#Getting-Starrted#23-loading-route-collection)
+    * [3 Adding application content](Getting-Starrted#3-adding-application-content)
+    * [4 Using 3rd party components](Getting-Starrted#4-using-3rd-party-components)
+        * [4,1 Creating The Service Provider](Getting-Starrted#41-creating-the-service-provider)
+        * [4.2 Using the new service](Getting-Starrted#42-using-the-new-sevice)
+    * [5 Congratulations](Getting-Starrted#5-congratulations)
 * [Development](Development)
     * [Documentation](Documentation)
         * [Requirements](Documentation#1-requirements)
