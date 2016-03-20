@@ -24,13 +24,10 @@ installing, to a short simple application.
 This guide assumes that your document root is **/var/www/** and that you will be
 installing the framework into this directory.
 
-To install the Framework there is currently only one way possible, and this is
-through [composer](https://getcomposer.org/).
-
-When a Release will be made, the whole framework will be packaged into an
-archive, for simplified installation. Those archives will be linked in this
-file as well. Documentation on how to install from an archive will be added once
-a release is made.
+To install the Framework there you can install it through
+[composer](https://getcomposer.org/), or download a pre-packaged version from
+the [releases](https://github.com/SlaxWeb/Framework/releases) page. Be sure not
+to download the source code.
 
 To install with composer, you of course need to install it first, and then run
 the following commands:
@@ -44,6 +41,9 @@ and all it's dependencies into the *install-dir* directory. At the end composer
 will ask you if it should remove the VCS directory from the framework. You do
 not need to remove it, but it is safe to do so, unless you want to keep all the
 commits that were made on the framework itself.
+
+If you are going to install the prepackaged version, just download it, and
+extract the archive.
 
 Now all you need to do is configure your webserver. This document provides
 sample webserver configurations bellow. If you are not using neither of the
