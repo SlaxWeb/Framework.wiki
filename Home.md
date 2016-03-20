@@ -20,7 +20,7 @@ contribution is more than welcome!
     * [2 Creating routes](Getting-Started#2-creating-routes)
         * [2.1 Create Route Collection Class](Getting-Started#21-create-route-collection-class)
         * [2.2 Add some Route definitions](Getting-Started#22-add-some-route-definitions)
-        * [2.3 Loading Route Collection](Getting-Started#Getting-Starrted#23-loading-route-collection)
+        * [2.3 Loading Route Collection](Getting-Started#Getting-Started#23-loading-route-collection)
     * [3 Adding application content](Getting-Started#3-adding-application-content)
     * [4 Using 3rd party components](Getting-Started#4-using-3rd-party-components)
         * [4,1 Creating The Service Provider](Getting-Started#41-creating-the-service-provider)
