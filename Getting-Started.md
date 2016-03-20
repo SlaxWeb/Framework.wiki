@@ -33,7 +33,7 @@ To install with composer, you of course need to install it first, and then run
 the following commands:
 ```
 cd /var/www/
-composer create-project slaxweb/framework install-dir 0.3.*@dev
+composer create-project slaxweb/framework install-dir 0.3.0
 ```
 
 This will begin installation of the latest development snapshot of the Framework
