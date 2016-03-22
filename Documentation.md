@@ -1,13 +1,19 @@
 # SlaxWeb Framework
 
-SlaxWeb Framework(framework from now on) aims to be a fast and simple platform
+SlaxWeb Framework(Framework from now on) aims to be a fast and simple platform
 to develop web applications. Fast in the means of application performance, and
-not necessarily in the terms of fast development.
+in the terms of fast development. Simplicity is provided through configurability
+of the Framework. The Framework does not force components on you, even when some
+are installed by default, you may still choose to use a different component to
+get your work done.
 
-The framework is going to be developed in the PHP programming language, and will
-use other, ready components, as well as those self written. Those components
-will not get a full description in this document, but will provide links to
-documentation or source for further reading.
+The Framework is developed in the PHP 7.0 programming language, and uses other,
+ready components, as well as those self written. Those components will not get a
+full description in this document, but will provide links to documentation or
+source for further reading.
+
+This document does not provide usage help, for this please refer to the User
+Documentation.
 
 ## 0 Table of Contents
 
@@ -18,6 +24,7 @@ documentation or source for further reading.
 * [MVC is preferred, but not required](#4-mvc-is-referred-but-not-required)
 * [Framework](#5-framework)
     * [Directory Structure](#51-directory-structure)
+    * [Configuration files](#52-configuration-files)
 * [Bootstrap](#6-bootstrap)
     * [Service Provider](#61-service-provider)
     * [Executing user code](#62-executing-user-code)
@@ -46,22 +53,30 @@ documentation or source for further reading.
 
 ## 1 Requirements
 
-The framework has the following requirements:
+The Framework has the following requirements:
 * configurable/scalable
-* dependency injection container pattern for framework code
-* MVC is preferred, but not required
+* dependency injection container pattern for Framework code
+* user code - MVC is preferred, but not required
 * support for multiple database engines
 * PHP 7
 * composer
 
+Those are not requirements to run the Framework, but requirements for further
+development of the Framework. Your work on the Framework needs to comply with
+the above requirements.
+
 ## 2 Installation and configurability/scalability
 
-Installation of the framework must be done through the composer 'create-project'
-option, and it should install only the base of the framework. The framework must
-also provide an executable for further configuration/scaling of the framework
-it self. Configuration in the terms of, which further components should be
-installed for the framework and incorporated into the core. This executable
-must provide a way to install and remove those components.
+The Framework can only be installed through compose *create-project* command,
+and it must install only the base components(see
+[2.1 Framework components](#21-framework-components)). The Framework provides
+the **slaxer**(pronounced *slacker*) executable, which provides functionality to
+install further components. When a component is installed, its provider must be
+registered by the Framework automatically. Full documentation on Slaxer can be
+found below.
+
+The Framework also provides a simple to use interface to add other 3rd party
+components into itself, and expose them to the Dependency Injection Container.
 
 ### 2.1 Framework components
 
@@ -70,24 +85,27 @@ must provide a way to install and remove those components.
 3. Logger
 4. Hooks
 5. Router
+6. Slaxer
 
-Above components are the bare minimum components for the framework to work, the
+Above components are the bare minimum components for the Framework to work, the
 ones below are optional.
-6. View
-7. Database
-8. Session (recommends Database)
-9. Former (requires Database)
-10. CRUD (requires View, Database and Former)
-11. Login (requires View, Database and Session)
-12. Translation
+7. View
+8. Database
+9. Session (recommends Database)
+10. Former (requires Database)
+11. CRUD (requires View, Database and Former)
+12. Login (requires View, Database and Session)
+13. Translation
 
 All the components are explained further in the document.
 
 ## 3 Dependency Injection Container Pattern
 
-The Framework code must use a Dependency Injection Container, or DIC for short,
-to manage dependencies across the application. The DIC will not be developed,
-but the [Pimple DIC](http://pimple.sensiolabs.org/) will be re-used.
+The Framework uses a Dependency Injection Container, or DIC for short, to
+manage dependencies across the application. User code is not limited or
+restricted to using said DIC, but it provides the simplest form of loading 3rd
+party components, as well as using both 3rd party components and the Framework
+components. The DIC in use is [Pimple DIC](http://pimple.sensiolabs.org/).
 
 ## 4 MVC is preferred, but not required
 
@@ -101,23 +119,32 @@ The Framework must also provide the MVC directory structure upon installation.
 ## 5 Framework
 
 While the Framework component does not do much work on its own per se, it is the
-essential and main component of the whole SlaxWeb/Framework. The Framework
-component defines the basic directory structure, provides the *composer.json*
-where additional packages for installations are defined.
+essential and main component of the whole Framework. The Framework component
+defines the basic directory structure, provides the *composer.json* where
+additional packages for installations are defined.
 
-The Framework component also provides the **index.php** file, which is the only
-entry point in the whole SlaxWeb/Framework for all requests. The index.php file
-requires the composer autoloader, instantiates the Bootstrap Application class.
-It then proceeds by registering the following providers:
+The Framework component provides a framework *bootstrap* file, where the
+application is instantiated and initialized. This includes loading the composer
+autoloader, instantiating the Bootstrap component Application class, and
+registering following components:
 * SlaxWeb\Config\Service\Provider
 * SlaxWeb\Logger\Service\Provider
 * SlaxWeb\Hooks\Service\Provider
 * SlaxWeb\Router\Service\Provider
 * SlaxWeb\Bootstrap\Service\Provider
 
-After all providers of the core components have been registered, the index.php
-file will initialize the Application class an execute the application through
-the Bootstrap component.
+The composer autoloader object must be exposed to the DIC as a service, in order
+to allow user code to define additional autoloading options.
+
+The Framework provides the **index.php** file in the **public/** directory,
+which is the main entry point when running the application normally through a
+web server. The **index.php** file requires the *bootstrap* file, and executes
+the application. After the application has finished executing, it sends the
+output back to the caller.
+
+It also provides the **slaxer** executable, that is tied with the **Slaxer**
+component. It also requires the *bootstrap* file, but it does not run the
+application, it only executes the CLI command that was requested by the user.
 
 ### 5.1 Directory Structure
 
@@ -149,6 +176,8 @@ The directory structure:
     * **Template** - Templates directory, can be used for Template files
     * **View** - Views directory, can be used for the MVC style view classes.
     *View\\* top level namespace is autoloaded from this directory
+* **bootstrap** - bootstrap directory, files for instantiating the application
+go here
 * **public** - public directory which should be set up as document root for this
 applications virtual host
     * **css** - prepared directory for CSS files
@@ -156,75 +185,90 @@ applications virtual host
     * **js** - prepared directory for JavaScript files
 * **vendor** - composer package install directory
 
+### 5.2 Configuration files
+
+The Framework provides a few default configuration files in the **Config**
+directory, with default values. Those files are:
+* **app.php** - Application configuration, controls which Providers, Hook
+Definition Providers, and Route Collection Providers should be registered at
+start up.
+* **logger.php** - Logger configuration, contains configuration for the Core,
+Slaxer, and User logger instances
+
 ## 6 Bootstrap
 
-Bootstrap is the main component of the framework, and it must also extend the
-Pimple DIC. The bootstrap is responsible for starting the user application, with
-the help of the Router component, and providing a dependency injection
-container, it is also responsible for instantiating all other components, and
-exposing them to the DIC through their providers. It must load user defined
-providers, routes, user hook definitions, and most importantly, the
-configuration files.
+Bootstrap is the main component of the Framework, and it extends the Pimple DIC.
+The Bootstrap is responsible for starting the user application, with the help of
+the Router component, and providing a dependency injection container, it is also
+responsible for instantiating all other components, and exposing them to the DIC
+through their providers. It must load user defined providers, routes, user hook
+definitions, and most importantly, the configuration files.
 
-To satisfy the above description, the Bootstrap component will be comprised of
+To satisfy the above description, the Bootstrap component is comprised of
 following classes:
 * SlaxWeb\Bootstrap\Application
-* SlaxWeb\Bootstrap\Service\Provider
 
-The Application class must be extended from the Pimple\Container in order to
-provide DIC functionality. It must also provide an **init** method which will
-initiate the application, by retrieving the required components:
-* **Config**
-* **Hooks**
-* **Router**
-* **Logger**
+The Application class extends from the Pimple\Container in order to provide DIC
+functionality. It provides an **init** method which loads all configuration
+files with the help of the Config component, loads user Hook definitions by
+registering all Hook Providers that are defined in the *app.php* configuration
+file, registers all providers that are defined in the same configuration file,
+and registers all *Route Collection* providers that are also defined in the same
+configuration file.
 
-### 6.1 Service Provider
+### *6.1 Service Provider*
 
-The Service provider can be registered only after the main Application class has
+**REMOVED** This is already provided in the Router Service Provider. **REMOVED**
+
+*The Service provider can be registered only after the main Application class has
 already been initialized, and as such, the Service Provider provides only
 definitions for instantiating the Request and Response classes of the
-**Symfony\Component\HttpFoundation**.
+**Symfony\Component\HttpFoundation**.*
 
 ### 6.2 Executing user code
 
-The Application class provides an **run** method, which processes the Request
+The Application class provides a **run** method, which processes the Request
 with the help of the Router component, which executes the user code, or raises
-an exception, if no route matches the Request. To achieve this, the Router and
-the Bootstrap components both rely on the **Symfony\Component\HttpFoundation**
-package. The Router requires the Request object, and the Bootstrap forwards
-the Response object along with the Request object, and the Application object to
-the Dispatchers **dispatch** method. After the route definition(user code) has
-finished executing, the **run** method must return the Response object to the
-caller, which must call the **send** method on it, to send the response back to
-the requester.
+an exception, if no route matches the Request. To achieve this, the Router
+relies on the **Symfony\Component\HttpFoundation** package from which the
+*Request* and *Response* objects are used, and need to be passed, along with the
+instance of the Application itself, to the **dispatch** method of the Router by
+the **run** method. Because of this, the **run** method requires that both the
+*Request* and *Response* objects are already passed to it.
 
 ### 6.3 Handling Route Not Found
 
-The Router will throw the *RouteNotFoundException* when no matching Route is
-found and when the *404RouteNotFound* route is also not found. In such case, the
-Application class must add an error message to the Response class, and return it
-to the caller normally.
+The Router throws the *RouteNotFoundException* when no matching Route is found
+and when the *404RouteNotFound* route is also not found. In such case, the
+Application class adds an error message to the Response class and terminates
+normally.
 
 ### 6.4 Registering additional providers
 
-The Application class will inspect the configuration to determine if it should
+The Application class inspects the configuration to determine if it should
 register any other providers. The configuration may provide a full list of
-classes that must be registered as providers, but the Application will **not**
+classes that must be registered as providers, but the Application does **not**
 take care of loading those classes. They need to be loaded before or an
-autoloader must be provided, such as the *composer* autoloader.
+autoloader must be provided, such as the *composer* autoloader. Along with
+Providers, the Application class will also check if it must load any
+Hook Definition Providers, as well as Route Collection Providers, in that order.
 
 Configuration options and their data types:
-* **application.register.provider** - *boolean*
+* **application.provider.register** - *boolean*
 * **application.providerList** -  *array*
+* **application.hooks.load** - *boolean*
+* **application.hooksList** -  *array*
+* **application.routes.load** - *boolean*
+* **application.routesList** -  *array*
 
 ## 7 Config
 
 Config component of the Framework is one of the main components, and is required
-for the Framework to function. The Config module must provide the *ArrayAccess*
-functionality, for simplified access to configuration items. The class providing
-this functionality must be exposed to the DIC through a provider which
-implements the Pimple\ServiceProviderInterface.
+for the Framework to function. The Config component must provide the
+*ArrayAccess* functionality in the Container class, for simplified access to
+configuration items. The Container class providing this functionality must be
+exposed to the DIC through a provider which implements the
+Pimple\ServiceProviderInterface.
 
 The Config component provides the following abstract classes:
 * SlaxWeb\Config\Handler
@@ -250,10 +294,10 @@ The abstract class defines the following methods:
 * unset
 * exists
 
-Only the **load** method must be defined in the extending class, as this is the
-method that will mostly differ between types of handlers. The **load** method
-must load and parse configuration items, and set them to the **\_configValues**
-internal container.
+Only the **load** method is defined as abstract, and must be defined in the
+extending class, as this is the method that will mostly differ between types of
+handlers. The **load** method must load and parse configuration items, and set
+them to the **\_configValues** internal container.
 
 The other methods are defined in the abstract class, as they will mostly have
 the same functionality. Should a specific handler require specific operation, it
@@ -262,19 +306,19 @@ must override those methods.
 ### 7.2 SlaxWeb\Config\HandlerInterface
 
 The Slaxweb\HandlerInterface defines all the methods that are found in the
-SlaxWeb\Config\Handler abstract class. The Config class also type hints to this
-interface, so all configuration handlers must implement it, either directly or
-through the extension of the SlaxWeb\Config\Handler abstract class.
+SlaxWeb\Config\Handler abstract class. The Container class also type hints to
+this interface, so all configuration handlers must implement it, either directly
+or through the extension of the SlaxWeb\Config\Handler abstract class.
 
 The handler interface class also provides the following constants:
-* **CONFIG_LOADED** - when the configuration is successfully loaded and parsed
-* **CONFIG_PARSE_ERROR** - when the configuration is successfully loaded, but an
-error occured while parsing
+* **CONFIG\_LOADED** - when the configuration is successfully loaded and parsed
+* **CONFIG\_PARSE_ERROR** - when the configuration is successfully loaded, but
+an error occurred while parsing
 * **CONFIG_RESOURCE_NOT_FOUND** - when the configuration resource provided does
 not exist
 
 The above constants are used as return values in the
-SlaxWeb\Config\Handler **load** method.
+SlaxWeb\Config\\\*Handler **load** method.
 
 ### 7.3 SlaxWeb\Config\\\*Handler
 
@@ -342,9 +386,9 @@ the runtime to read and parse those configuration files.
 
 The SlaxWeb\Config\Container class also provides the constants for the Provider
 and Factory input, so the correct configuration handler is instantiated:
-* **PHP_CONFIG_HANDLER**
-* **XML_CONFIG_HANDLER**
-* **YAML_CONFIG_HANDLER**
+* **PHP\_CONFIG\_HANDLER**
+* **XML\_CONFIG\_HANDLER**
+* **YAML\_CONFIG\_HANDLER**
 
 ### 7.5 SlaxWeb\Config\ServiceProvider
 
@@ -367,22 +411,30 @@ resource location.
 
 ## 8 Logger
 
+**Section needs to be expanded for multi-logging support**
+
 The Logger is also one of the bare minimum components required for normal
 operation of the Framework. While it may not provide any functionality that is
 required to run the Framework, but it provides the developer a tool that makes
 debugging available at all. Since there already is a perfect tool for logging,
 SlaxWeb will not provide any special functionality for a logger, but just reuse
-the Monolog logger. The Logger component only provides a service provider, that
+the Monolog Logger. The Logger component only provides a service provider, that
 will expose it to the DIC.
+
+### 8.1 Logger Service Provider and Factory
+
+The Logger component provides a Service Provider and a Factory for simpler
+instantiation. The Logger component depends on the Config component, through
+which it retrieves the information for the Logger instantiation.
 
 ## 9 Hooks
 
-The Hooks component is also one of the main components of the SlaxWeb\Framework,
-it provides functionality for executing arbitrary code, throughout the core
+The Hooks component is also one of the main components of the Framework, it
+provides functionality for executing arbitrary code, throughout the core
 framework process, as well as provide the user the possibility to run arbitrary
 code in the application process.
 
-Hooks component must expose itself as a service to the Pimple\Container DIC, and
+Hooks component exposes itself as a service to the Pimple\Container DIC, and
 consists of the following classes:
 * SlaxWeb\Hooks\Container
 * SlaxWeb\Hooks\Hook
@@ -448,6 +500,13 @@ The Dispatcher and Container classes must log every action, for a more detailed
 list on what needs to be logged, please refer to the section of each class
 below.
 
+The Router defines the following Hooks points:
+* router.before.init
+* router.after.init
+* router.before.process
+* router.after.process
+* router.matchFound
+
 ### 10.1 Route
 
 The **SlaxWeb\Router\Route** class is used to define a Route and it must hold
@@ -498,23 +557,6 @@ of the route, as it is the main component against which the request is checked
 if it matches. All standard pecl regexp rules apply. Forward slashes do not need
 to be escaped, as tilde(~) characters are used as delimiters.
 
-The Router also provides two special regex matching elements:
-* [:params:]
-* [:named:]
-
-The **[:params:]** element gets translated to a any char, one-to-unlimited
-non-greedy(.+?) in a capturing group. Everything in that capturing group is then
-split up by forward slashes, and each part is a parameter that gets injected
-into the Request class objects, which the user code can later access.
-
-The **[:named:]** element does the same as **[:params:]**, except that when the
-matching string is split by forward slashes, every odd item is the name of the
-parameter, and every even item is the value of the parameter.
-
-The parameters from **[:named:]** are to be directly injected into the
-**Request** object, but the **[:params:]** parameters need to be injected as the
-whole array into query parameters with the key name *parameters*.
-
 If the URI part of the route matches the URI part of the Request, the Dispatcher
 checks if the Request method is the same as in the route definition. If those do
 not match, then that Route is not a complete match, and must not be executed.
@@ -532,19 +574,50 @@ Route callable as the first parameter, following by the Response object. Any
 further input parameters are also sent to the callable, in the order they are
 received.
 
-The Router also defines the following Hooks points:
-* router.before.init
-* router.after.init
-* router.before.process
-* router.after.process
-* router.matchFound
-
 The Dispatcher class must log to the *INFO* log level when it is initialized,
 when a Request is received for processing, when a Route match is found, and when
 the route has finished executing. It must log to *DEBUG* level with debug
 information when it receives the Request, when the Route did not match. The
 Dispatcher must also log to the *ERROR* log level when no Route could be matched
 to the Request.
+
+### 10.5 Special Route Elements
+
+The purpose of Special Elements is to provide a convenient and simple way to
+write regular expressions for URI matching. All those special Markers are
+converted into RegExp capturing groups, and found matching strings are then
+split up by forward slashes(/), and injected into the *Request* object
+parameters.
+
+The following, POSIX class name style, special *RegExp* matching elements are
+provided:
+* [:params:]
+* [:named:]
+
+#### 10.5.1 [:params:] Element
+
+The **[:params:]** element gets translated to a any char, one-to-unlimited
+greedy(.+) in a capturing group. Everything in that capturing group is then
+split up by forward slashes, and each part is a parameter that gets injected
+into the Request class objects, which the user code can later access.
+
+The resulting array of parameters is injected into the *Request* object with the
+name *parameters*, so the user can later retrieve the whole list of those
+parameters with that name.
+
+#### 10.5.2 [:named:] Element
+
+The **[:named:]** element does the same as **[:params:]**, except that when the
+matching string is split by forward slashes, every odd item is the name of the
+parameter, and every even item is the value of the parameter.
+
+In example, if the Route URI is set to **mypage/[:params:]** this means that all
+requests that begin with **mypage/** will match. So if a visitor hits the
+application with this URI, **mypage/foo/bar/baz/qux** then the following array
+will be added to the *Request* object:
+```php
+["foo" => "bar", "baz" => "qux"];
+```
 
 ## 11 How the core fits together
 
