@@ -49,8 +49,8 @@ Documentation.
     * [Request](#103-request)
     * [Dispatcher](#104-dispatcher)
     * [Special Route Elements](#105-special-route-elements)
-        * [[:params:] Element](#1051--params--element)
-        * [[:named:] Element](#1052--named--element)
+        * [[:params:] Element](#1051-params-element)
+        * [[:named:] Element](#1052-named-element)
     * [Special Route Element Modifiers](#106-special-route-element-modifiers)
 * [How the core fits together](#11-how-the-core-fits-together)
 
