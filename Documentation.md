@@ -26,14 +26,13 @@ Documentation.
     * [Directory Structure](#51-directory-structure)
     * [Configuration files](#52-configuration-files)
 * [Bootstrap](#6-bootstrap)
-    * [Service Provider](#61-service-provider)
-    * [Executing user code](#62-executing-user-code)
-    * [Handling Route Not Found](#63-handling-route-not-found)
-    * [Registering additional providers](#64-registering-additional-providers)
+    * [Executing user code](#61-executing-user-code)
+    * [Handling Route Not Found](#62-handling-route-not-found)
+    * [Registering additional providers](#63-registering-additional-providers)
 * [Config](#7-config)
     * [SlaxWeb\Config\Handler](#71-slaxwebconfighandler)
     * [SlaxWeb\Config\HandlerInterface](#72-slaxwebconfigconfighandlerinterface)
-    * [SlaxWeb\Config\*Handler](#73-slaxwebconfighandler)
+    * [SlaxWeb\Config\\\*Handler](#73-slaxwebconfighandler)
         * [SlaxWeb\Config\PhpHandler](#731-slaxwebconfigphphandler)
         * [SlaxWeb\Config\YamlHandler](#732-slaxwebconfigyamlhandler)
         * [Slaxweb\Config\XmlHandler](#733-slaxwebconfigxmlhandler)
@@ -49,6 +48,10 @@ Documentation.
     * [Container](#102-container)
     * [Request](#103-request)
     * [Dispatcher](#104-dispatcher)
+    * [Special Route Elements](#105-special-route-elements)
+        * [[:params:] Element](#1051--params--element)
+        * [[:named:] Element](#1052--named--element)
+    * [Special Route Element Modifiers](#106-special-route-element-modifiers)
 * [How the core fits together](#11-how-the-core-fits-together)
 
 ## 1 Requirements
@@ -216,16 +219,7 @@ file, registers all providers that are defined in the same configuration file,
 and registers all *Route Collection* providers that are also defined in the same
 configuration file.
 
-### *6.1 Service Provider*
-
-**REMOVED** This is already provided in the Router Service Provider. **REMOVED**
-
-*The Service provider can be registered only after the main Application class has
-already been initialized, and as such, the Service Provider provides only
-definitions for instantiating the Request and Response classes of the
-**Symfony\Component\HttpFoundation**.*
-
-### 6.2 Executing user code
+### 6.1 Executing user code
 
 The Application class provides a **run** method, which processes the Request
 with the help of the Router component, which executes the user code, or raises
@@ -236,14 +230,14 @@ instance of the Application itself, to the **dispatch** method of the Router by
 the **run** method. Because of this, the **run** method requires that both the
 *Request* and *Response* objects are already passed to it.
 
-### 6.3 Handling Route Not Found
+### 6.2 Handling Route Not Found
 
 The Router throws the *RouteNotFoundException* when no matching Route is found
 and when the *404RouteNotFound* route is also not found. In such case, the
 Application class adds an error message to the Response class and terminates
 normally.
 
-### 6.4 Registering additional providers
+### 6.3 Registering additional providers
 
 The Application class inspects the configuration to determine if it should
 register any other providers. The configuration may provide a full list of
@@ -507,6 +501,17 @@ The Router defines the following Hooks points:
 * router.after.process
 * router.matchFound
 
+The Router component Service Provider provides following services:
+* new route - instantiates a new Route object (factory)
+* container - instantiates a container and returns it
+* dispatcher - instantiates the dispatcher and returns it
+* request - instantiates the Request object and returns it
+* response - instantiates the Response object and returns it
+
+Along with the normal Service Provider, the Router also defines the
+*RouteCollection* provider, which is a helper to allow the user to simply add
+new routes to the container by defining them in an array.
+
 ### 10.1 Route
 
 The **SlaxWeb\Router\Route** class is used to define a Route and it must hold
@@ -579,7 +584,7 @@ when a Request is received for processing, when a Route match is found, and when
 the route has finished executing. It must log to *DEBUG* level with debug
 information when it receives the Request, when the Route did not match. The
 Dispatcher must also log to the *ERROR* log level when no Route could be matched
-to the Request.
+to the Request. 
 
 ### 10.5 Special Route Elements
 
@@ -617,6 +622,54 @@ application with this URI, **mypage/foo/bar/baz/qux** then the following array
 will be added to the *Request* object:
 ```php
 ["foo" => "bar", "baz" => "qux"];
+```
+
+### 10.6 Special Route Element Modifiers
+
+All Special Route Elements also support additional modifiers. They need to
+follow the Special Route Elements immediately, and need to be wrapped in curly
+braces, they are not used to add further restrictions to the URI matching, but
+only ensures that all the required parameters are set, or that the number of
+parameters is found in the URI part where that Special Route Element is found,
+and only if the user code executes the **checkModifiers** public method of the
+Dispatcher. The method returns the corresponding error code, which is defined
+in the class constants. As the modifiers are not the same between both Special
+Route Elements, they are listed bellow by each description. If no error is
+detected code **100** is returned, which is defined by the **PARAMS\_OK**
+constant.
+
+If there is an error detected in the format of the modifiers,
+**InvalidModifierException** is thrown with a corresponding error message, and
+the issue is logged at *ERROR* log level.
+
+The following modifiers are available:
+* **count** - number of parameters required in the URI
+* **params** - required parameter name list, comma separated
+* **optional** - optional parameter name list, comma separated
+
+The **params** and **optional** modifiers may be used only with the
+**[:named:]** Special Route Element, while the **count** modifier can be used by
+both Special Route Elements.
+
+The **count** modifier defines the number of parameters that need to be in the
+Request URI. If there are less parameters than this definition, code **101** is
+returned, which is defined by the **PARAM\_COUNT\_TOO\_LOW** constant.
+
+The **params** modifier defines a list of named parameters that need to be in
+the Request URI. If there are some parameters missing, code **102** is returned,
+which is defined by the **MISSING\_PARAMETER** constant.
+
+The **optional** modifier defines the optional parameters in the Request URI.
+Normally all parameters not defined in the **params** modifier are already
+optional, but when **optional** modifier is used, then there may not be any
+other parameters than those found in the **params** and **optional** modifiers.
+If there are more parameters found, error code **103** is returned, which is
+defined by the **UNKNOWN\_PARAMETER** constant.
+
+Multiple delimiters may be used, but they are not required. When more modifiers
+are used, they must be delimited by a semicolon (;). Example Route URI:
+```
+page/[:named:]{amount:3;params:foo,bar,baz;optional:qux}
 ```
 
 ## 11 How the core fits together
