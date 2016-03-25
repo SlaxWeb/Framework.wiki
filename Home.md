@@ -50,6 +50,7 @@ contribution is more than welcome!
             * [SlaxWeb\Config\Container](Documentation#74-slaxwebconfigcontainer)
             * [SlaxWeb\Config\ServiceProvider](Documentation#75-slaxwebconfigserviceprovider)
         * [Logger](Documentation#8-logger)
+		* [Logger Service Provider and Factory](Documentation#81-logger-service-provider-and-factory)
         * [Hooks](Documentation#9-hooks)
             * [The loader](Documentation#91-the-loader)
             * [The container](Documentation#92-the-container)

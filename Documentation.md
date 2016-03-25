@@ -39,6 +39,7 @@ Documentation.
     * [SlaxWeb\Config\Container](#74-slaxwebconfigcontainer)
     * [SlaxWeb\Config\ServiceProvider](#75-slaxwebconfigserviceprovider)
 * [Logger](#8-logger)
+	* [Logger Service Provider and Factory](#81-logger-service-provider-and-factory)
 * [Hooks](#9-hooks)
     * [The loader](#91-the-loader)
     * [The container](#92-the-container)
@@ -405,8 +406,6 @@ resource location.
 
 ## 8 Logger
 
-**Section needs to be expanded for multi-logging support**
-
 The Logger is also one of the bare minimum components required for normal
 operation of the Framework. While it may not provide any functionality that is
 required to run the Framework, but it provides the developer a tool that makes
@@ -420,6 +419,18 @@ will expose it to the DIC.
 The Logger component provides a Service Provider and a Factory for simpler
 instantiation. The Logger component depends on the Config component, through
 which it retrieves the information for the Logger instantiation.
+
+The Factory accepts an input parameter, which tells it which logger it must
+instantiate and return. Before returning it stores the Logger instance into the
+Monolog Registry, so it instantiates that logger only once. The name needs to
+match with the configuration keys.
+
+The Service Provider does the same, by providing a protected function where it
+takes the logger name as input parameter.
+
+Logger name is optional in both cases, and defaults to an empty string. Should
+the logger name not be passed in as an argument, the default logger is read from
+the configuration.
 
 ## 9 Hooks
 
