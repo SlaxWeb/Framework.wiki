@@ -640,7 +640,7 @@ will be added to the *Request* object:
 **To be removed as it brings nothing to functionality. This must be covered
 by user code**
 
-*All Special Route Elements also support additional modifiers. They need to
+_All Special Route Elements also support additional modifiers. They need to
 follow the Special Route Elements immediately, and need to be wrapped in curly
 braces, they are not used to add further restrictions to the URI matching, but
 only ensures that all the required parameters are set, or that the number of
@@ -681,7 +681,7 @@ If there are more parameters found, error code **103** is returned, which is
 defined by the **UNKNOWN\_PARAMETER** constant.
 
 Multiple delimiters may be used, but they are not required. When more modifiers
-are used, they must be delimited by a semicolon (;). Example Route URI:*
+are used, they must be delimited by a semicolon (;). Example Route URI:_
 ```
 page/[:named:]{amount:3;params:foo,bar,baz;optional:qux}
 ```
