@@ -101,6 +101,7 @@ ones below are optional.
 11. CRUD (requires View, Database and Former)
 12. Login (requires View, Database and Session)
 13. Translation
+14. *Swoole Server - Experimental*
 
 All the components are explained further in the document.
 
@@ -689,6 +690,13 @@ page/[:named:]{amount:3;params:foo,bar,baz;optional:qux}
 
 ## 11 How the core fits together
 
+**OUTDATED**
+
 For a chart how the core components fit together, please refer to the image
 bellow:
 ![Core Framework Components Flow Chart](https://www.dropbox.com/s/71xmn44tan0k5xb/flow.png?raw=1)
+
+## 12 Swoole Server Support - Experimental
+
+No documentation on this as of now. The package found on GitHub is experimental
+and has no guarantee that it works.
