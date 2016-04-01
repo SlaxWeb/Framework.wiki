@@ -93,6 +93,7 @@ components into itself, and expose them to the Dependency Injection Container.
 
 Above components are the bare minimum components for the Framework to work, the
 ones below are optional.
+
 7. View
 8. Database
 9. Session (recommends Database)
