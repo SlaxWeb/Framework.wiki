@@ -39,7 +39,7 @@ Documentation.
     * [SlaxWeb\Config\Container](#74-slaxwebconfigcontainer)
     * [SlaxWeb\Config\ServiceProvider](#75-slaxwebconfigserviceprovider)
 * [Logger](#8-logger)
-	* [Logger Service Provider and Factory](#81-logger-service-provider-and-factory)
+    * [Logger Service Provider and Factory](#81-logger-service-provider-and-factory)
 * [Hooks](#9-hooks)
     * [The loader](#91-the-loader)
     * [The container](#92-the-container)
@@ -597,7 +597,7 @@ when a Request is received for processing, when a Route match is found, and when
 the route has finished executing. It must log to *DEBUG* level with debug
 information when it receives the Request, when the Route did not match. The
 Dispatcher must also log to the *ERROR* log level when no Route could be matched
-to the Request. 
+to the Request.
 
 ### 10.5 Special Route Elements
 
