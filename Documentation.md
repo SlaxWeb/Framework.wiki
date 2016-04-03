@@ -52,8 +52,11 @@ Documentation.
     * [Special Route Elements](#105-special-route-elements)
         * [[:params:] Element](#1051-params-element)
         * [[:named:] Element](#1052-named-element)
-    * [Special Route Element Modifiers](#106-special-route-element-modifiers)
 * [How the core fits together](#11-how-the-core-fits-together)
+* [Slaxer](#12-slaxer)
+    * [Install Component Command](#121-install-component-command)
+* [Application Server](#13-application-server)
+    * [Server Command](#131-server-command)
 
 ## 1 Requirements
 
@@ -94,14 +97,14 @@ components into itself, and expose them to the Dependency Injection Container.
 Above components are the bare minimum components for the Framework to work, the
 ones below are optional.
 
-7. View
-8. Database
-9. Session (recommends Database)
-10. Former (requires Database)
-11. CRUD (requires View, Database and Former)
-12. Login (requires View, Database and Session)
-13. Translation
-14. *Swoole Server - Experimental*
+7. Application Server - Experimental
+8. View
+9. Database
+10. Session (recommends Database)
+11. Former (requires Database)
+12. CRUD (requires View, Database and Former)
+13. Login (requires View, Database and Session)
+14. Translation
 
 All the components are explained further in the document.
 
@@ -637,57 +640,6 @@ will be added to the *Request* object:
 ["foo" => "bar", "baz" => "qux"];
 ```
 
-### *10.6 Special Route Element Modifiers*
-
-**To be removed as it brings nothing to functionality. This must be covered
-by user code**
-
-All Special Route Elements also support additional modifiers. They need to
-follow the Special Route Elements immediately, and need to be wrapped in curly
-braces, they are not used to add further restrictions to the URI matching, but
-only ensures that all the required parameters are set, or that the number of
-parameters is found in the URI part where that Special Route Element is found,
-and only if the user code executes the **checkModifiers** public method of the
-Dispatcher. The method returns the corresponding error code, which is defined
-in the class constants. As the modifiers are not the same between both Special
-Route Elements, they are listed bellow by each description. If no error is
-detected code **100** is returned, which is defined by the **PARAMS\_OK**
-constant.
-
-If there is an error detected in the format of the modifiers,
-**InvalidModifierException** is thrown with a corresponding error message, and
-the issue is logged at *ERROR* log level.
-
-The following modifiers are available:
-* **count** - number of parameters required in the URI
-* **params** - required parameter name list, comma separated
-* **optional** - optional parameter name list, comma separated
-
-The **params** and **optional** modifiers may be used only with the
-**[:named:]** Special Route Element, while the **count** modifier can be used by
-both Special Route Elements.
-
-The **count** modifier defines the number of parameters that need to be in the
-Request URI. If there are less parameters than this definition, code **101** is
-returned, which is defined by the **PARAM\_COUNT\_TOO\_LOW** constant.
-
-The **params** modifier defines a list of named parameters that need to be in
-the Request URI. If there are some parameters missing, code **102** is returned,
-which is defined by the **MISSING\_PARAMETER** constant.
-
-The **optional** modifier defines the optional parameters in the Request URI.
-Normally all parameters not defined in the **params** modifier are already
-optional, but when **optional** modifier is used, then there may not be any
-other parameters than those found in the **params** and **optional** modifiers.
-If there are more parameters found, error code **103** is returned, which is
-defined by the **UNKNOWN\_PARAMETER** constant.
-
-Multiple delimiters may be used, but they are not required. When more modifiers
-are used, they must be delimited by a semicolon (;). Example Route URI:
-```
-page/[:named:]{amount:3;params:foo,bar,baz;optional:qux}
-```
-
 ## 11 How the core fits together
 
 **OUTDATED**
@@ -696,7 +648,43 @@ For a chart how the core components fit together, please refer to the image
 bellow:
 ![Core Framework Components Flow Chart](https://www.dropbox.com/s/71xmn44tan0k5xb/flow.png?raw=1)
 
-## 12 Swoole Server Support - Experimental
+## 12 Slaxer
 
-No documentation on this as of now. The package found on GitHub is experimental
-and has no guarantee that it works.
+Slaxer, pronounced *Slacker* is a command line tool for the SlaxWeb Framework
+which helps with installing additional components, and executing commands of
+all component CLI commands that they define.
+
+The Slaxer extends from the Symfony Console Component to provide its
+functionality. It provides a **load** method for loading additional commands,
+and the Service Provider and Factory must poll the configuration to load defined
+commands into its internal container. Along with the defined commands it must
+also load its primary command for installing additional components.
+
+### 12.1 Install Component Command
+
+The Install Component Command is a command provided directly by the Slaxer
+component and provides functionality to install additional Framework components.
+It relies on the *composer* package manager, if it can not find one installed,
+it will try to install one locally and then remove it after the component has
+been installed. If the component requires additional installation procedures, it
+must define those in the **install/PostInstall.php** file, which the Install
+Component Command will execute, after the component has been installed with the
+composer.
+
+## 13 Application Server
+
+The Application Server provides a fast Web Server server implementation with the
+help of the *Swoole* PHP extension. The Web Server is very limited, and does not
+yet provide a lot of functionality, outside of serving static files from the
+configuration defined Document Root, and route all other requests to the
+Framework.
+
+It spawns one listener that listens on an IP and port which are also defined in
+the configuration.
+
+### 13.1 Server Command
+
+The server command provides functionality for controlling the server, basic
+start, stop, and restart. The command starts the server in the background so the
+connected user that started the server can then safely disconnect from the SSH
+session.
