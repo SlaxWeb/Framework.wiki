@@ -688,3 +688,21 @@ The server command provides functionality for controlling the server, basic
 start, stop, and restart. The command starts the server in the background so the
 connected user that started the server can then safely disconnect from the SSH
 session.
+
+## 14 View
+
+The View component provides View functionality to the Framework by making it
+easier for the user to define, manage, and extend templates for his/her web
+application. Since there are many popular templating engines out there in
+existance, the View component to provides a common interface for all those
+engines, as well as a simple PHP templating system on its own. Currently
+supported engines are:
+* **PHP templating engine**
+* **Twig templating engine**
+
+The View component is not installed automatically, and must be installed with
+the *slaxer* CLI applet. Before the component is installed, the user has to
+choose from a list of engines which engine should be used for the views in the
+application.
+
+**more to follow**
