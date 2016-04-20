@@ -93,18 +93,19 @@ components into itself, and expose them to the Dependency Injection Container.
 4. Hooks
 5. Router
 6. Slaxer
+7. *Output*
 
 Above components are the bare minimum components for the Framework to work, the
 ones below are optional.
 
-7. Application Server - Experimental
-8. View
-9. Database
-10. Session (recommends Database)
-11. Former (requires Database)
-12. CRUD (requires View, Database and Former)
-13. Login (requires View, Database and Session)
-14. Translation
+8. Application Server - Experimental
+9. View
+10. Database
+11. Session (recommends Database)
+12. Former (requires Database)
+13. CRUD (requires View, Database and Former)
+14. Login (requires View, Database and Session)
+15. Translation
 
 All the components are explained further in the document.
 
