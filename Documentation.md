@@ -55,8 +55,9 @@ Documentation.
 * [How the core fits together](#11-how-the-core-fits-together)
 * [Slaxer](#12-slaxer)
     * [Install Component Command](#121-install-component-command)
-* [Application Server](#13-application-server)
-    * [Server Command](#131-server-command)
+* [Output](#13-output)
+* [Application Server](#14-application-server)
+    * [Server Command](#141-server-command)
 
 ## 1 Requirements
 
@@ -672,7 +673,20 @@ must define those in the **install/PostInstall.php** file, which the Install
 Component Command will execute, after the component has been installed with the
 composer.
 
-## 13 Application Server
+## 13 Output
+
+**DRAFT**
+
+Output Component handles all output. Once loaded it starts output buffering, and
+prevents any direct output. It can receive a View component object which will be
+rendered at the end of execution. It also provides different output formatters
+like JSON, XML, etc. and error/exception handlers. The output library does not
+normally send output to the SAPI, except on abrupt termination through a
+terminal error, uncaught exception, or user request. Output Component can also
+prevent further execution of application code, also under the same
+circumstances.
+
+## 14 Application Server
 
 The Application Server provides a fast Web Server server implementation with the
 help of the *Swoole* PHP extension. The Web Server is very limited, and does not
@@ -683,14 +697,14 @@ Framework.
 It spawns one listener that listens on an IP and port which are also defined in
 the configuration.
 
-### 13.1 Server Command
+### 14.1 Server Command
 
 The server command provides functionality for controlling the server, basic
 start, stop, and restart. The command starts the server in the background so the
 connected user that started the server can then safely disconnect from the SSH
 session.
 
-## 14 View
+## 15 View
 
 The View component provides View functionality to the Framework by making it
 easier for the user to define, manage, and extend templates for his/her web
