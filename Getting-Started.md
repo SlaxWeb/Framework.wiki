@@ -15,7 +15,7 @@ installing, to a short simple application.
     * [2.3 Loading Route Collection](##23-loading-route-collection)
 * [3 Adding application content](#3-adding-application-content)
 * [4 Using 3rd party components](#4-using-3rd-party-components)
-    * [4,1 Creating The Service Provider](#41-creating-the-service-provider)
+    * [4.1 Creating The Service Provider](#41-creating-the-service-provider)
     * [4.2 Using the new service](#42-using-the-new-service)
 * [5 Congratulations](#5-congratulations)
 
