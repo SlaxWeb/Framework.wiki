@@ -1,4 +1,3 @@
-# SlaxWeb Framework Roadmap
 
 The roadmap to v1.0 of the SlaxWeb Framework. All features and tasks listed here
 must be implemented before v1.0 can be released. Features are broken down by components,
@@ -9,9 +8,9 @@ Features marked with *(RFC)* require further research and comments from the comm
 More features may be added to this list at any time, and there is no guarantee all
 of those features will make it into the final version.
 
-## Features
+# Features
 
-### Framework & Bootstrap package
+## Framework & Bootstrap package
 
 * debug bar
 * ~~front controller initializing the application and dispatching request~~
@@ -19,12 +18,12 @@ of those features will make it into the final version.
 * move to JSON configuration files *(RFC)*
 * move service providers from other components to the main component
 
-### Logger
+## Logger
 
 * ~~monolog service provider~~
 * ~~loader for different loggers that are defined in the configuration~~
 
-### Config
+## Config
 
 * ~~PHP configuration file handling~~
 * ~~YML configuration file handling~~
@@ -35,7 +34,7 @@ of those features will make it into the final version.
 * mixed configuration resource types in one instance
 * ~~configuration item name prepends based on resource name~~
 
-### Router
+## Router
 
 * ~~RegExp URI matching~~
 * ~~user friendly RegExp classes~~
@@ -47,7 +46,7 @@ of those features will make it into the final version.
 * ~~simple response content appending~~
 * ~~simple route definitions in the framework with route collections~~
 
-### Hooks
+## Hooks
 
 * ~~hooks container~~
 * ~~hooks loader for simplified adding of hook definitions to the container~~
@@ -55,14 +54,14 @@ of those features will make it into the final version.
 * ~~stop execution of further hooks for current hook point~~
 * ~~hook definition return value handling~~
 
-### Output
+## Output
 
 * template/View output mode
 * JSON output mode
 * file output mode
 * error handlers for pretty error prints
 
-### View
+## View
 
 * ~~PHP templates~~
 * ~~twig templates~~
@@ -73,11 +72,11 @@ of those features will make it into the final version.
 * slaxer command for view creation - the command creates a view and correct template
 * react templates *(RFC)*
 
-### Session
+## Session
 
 * session for high performance server
 
-### Database
+## Database
 
 * ~~connection and interacting with the database through a PDO subcomponent~~
 * ~~query builder~~
@@ -90,7 +89,7 @@ of those features will make it into the final version.
 * execute Base Model callbacks as hooks using the Hooks component
 * move query builder to base database component from the database-pdo sub-component
 
-### Slaxer
+## Slaxer
 
 * ~~install components~~
 * update components
@@ -100,14 +99,14 @@ class
 * create controller command
 * create the whole MVC package command (creates model, view/template, and controller)
 
-### AppServer - EXPERIMENTAL
+## AppServer - EXPERIMENTAL
 
 State of this component should not hinder the release of the Framework.
 
 * ~~high performance server exploiting the swoole php extension~~
 * high performance websocket driver exploiting the swoole php extension
 
-### Cache
+## Cache
 
 * query caching
 * page caching
@@ -115,7 +114,7 @@ State of this component should not hinder the release of the Framework.
 * memcached support
 * redis support
 
-## Progress
+# Progress
 
 Finished features: **36**
 
