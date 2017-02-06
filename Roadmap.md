@@ -111,6 +111,7 @@ State of this component should not hinder the release of the Framework.
 * query caching
 * page caching
 * template/View caching
+* config caching
 * memcached support
 * redis support
 
@@ -118,6 +119,6 @@ State of this component should not hinder the release of the Framework.
 
 Finished features: **36**
 
-Total features: **65**
+Total features: **66**
 
-Complete (%): **55**
+Complete (%): **54**
