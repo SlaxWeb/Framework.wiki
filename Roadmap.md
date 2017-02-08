@@ -45,6 +45,8 @@ of those features will make it into the final version.
 * ~~simple visitor redirections~~
 * ~~simple response content appending~~
 * ~~simple route definitions in the framework with route collections~~
+* route specific pre/post dispatch hooks
+* route collection specific pre/post dispatch hooks
 
 ## Hooks
 
@@ -119,6 +121,6 @@ State of this component should not hinder the release of the Framework.
 
 Finished features: **36**
 
-Total features: **66**
+Total features: **68**
 
-Complete (%): **54**
+Complete (%): **53**
