@@ -58,10 +58,10 @@ of those features will make it into the final version.
 
 ## Output
 
-* template/View output mode
-* JSON output mode
-* file output mode
-* error handlers for pretty error prints
+* ~~template/view output handler~~
+* ~~JSON output handler~~
+* file output handler
+* ~~error handlers for pretty error prints~~
 
 ## View
 
@@ -119,8 +119,8 @@ State of this component should not hinder the release of the Framework.
 
 # Progress
 
-Finished features: **36**
+Finished features: **39**
 
 Total features: **68**
 
-Complete (%): **53**
+Complete (%): **57**
