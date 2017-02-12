@@ -16,7 +16,7 @@ of those features will make it into the final version.
 * ~~front controller initializing the application and dispatching request~~
 * ~~configuration files~~
 * move to JSON configuration files *(RFC)*
-* move service providers from other components to the main component
+* move service providers from other components to the main component(bootstrap)
 
 ## Logger
 
