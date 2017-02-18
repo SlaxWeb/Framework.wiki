@@ -100,6 +100,7 @@ of those features will make it into the final version.
 class
 * create controller command
 * create the whole MVC package command (creates model, view/template, and controller)
+* flexible sub-components (users can create new/extend existing sub-components and have them featured on sub-component install list)
 
 ## AppServer - EXPERIMENTAL
 
@@ -121,6 +122,6 @@ State of this component should not hinder the release of the Framework.
 
 Finished features: **39**
 
-Total features: **68**
+Total features: **69**
 
-Complete (%): **57**
+Complete (%): **56**
