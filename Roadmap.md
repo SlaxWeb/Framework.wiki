@@ -84,7 +84,7 @@ of those features will make it into the final version.
 * ~~query builder~~
 * ~~base model~~
 * ~~database model loader~~
-* direct query execution through the base model
+* ~~direct query execution through the base model~~
 * slaxer command for model creation
 * create table when creating model with slaxer, if user wants to (interactive)
 * migrations - help with the slaxer tool
@@ -120,8 +120,8 @@ State of this component should not hinder the release of the Framework.
 
 # Progress
 
-Finished features: **39**
+Finished features: **40**
 
 Total features: **69**
 
-Complete (%): **56**
+Complete (%): **58**
