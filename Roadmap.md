@@ -119,11 +119,12 @@ State of this component should not hinder the release of the Framework.
 * config caching
 * memcached support
 * redis support
+* slaxer command to clear cache
 
 # Progress
 
 Finished features: **44**
 
-Total features: **71**
+Total features: **72**
 
-Complete (%): **62**
+Complete (%): **61**
