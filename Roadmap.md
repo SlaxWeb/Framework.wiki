@@ -120,8 +120,8 @@ State of this component should not hinder the release of the Framework.
 
 # Progress
 
-Finished features: **40**
+Finished features: **42**
 
 Total features: **69**
 
-Complete (%): **58**
+Complete (%): **61**
