@@ -85,6 +85,8 @@ of those features will make it into the final version.
 * ~~base model~~
 * ~~database model loader~~
 * ~~direct query execution through the base model~~
+* ~~soft deletes~~
+* ~~automatic timestamps~~
 * slaxer command for model creation
 * create table when creating model with slaxer, if user wants to (interactive)
 * migrations - help with the slaxer tool
@@ -120,8 +122,8 @@ State of this component should not hinder the release of the Framework.
 
 # Progress
 
-Finished features: **42**
+Finished features: **44**
 
-Total features: **69**
+Total features: **71**
 
-Complete (%): **61**
+Complete (%): **62**
