@@ -58,6 +58,9 @@ Documentation.
 * [Output](#13-output)
 * [Application Server](#14-application-server)
     * [Server Command](#141-server-command)
+* [View](#15-view)
+* [Cache](#16-cache)
+    * [Query cache](#161-query-cache)
 
 ## 1 Requirements
 
@@ -719,5 +722,24 @@ The View component is not installed automatically, and must be installed with
 the *slaxer* CLI applet. Before the component is installed, the user has to
 choose from a list of engines which engine should be used for the views in the
 application.
+
+## 16 Cache
+
+The Cache component offers caching possibilities for pages, queries, templates, and configuration. The goal is to speed up the application, but enabled only on the request of the user, and has to be installed as a separate component. The component supports caching into flat files in the **app/Cache/** directory to the respective sub-directories, to a redis store, or to memcached. The component must also provide a command to clear out the cache from the CLI.
+
+Every cache entry must contain the following information:
+* id
+* name
+* value
+* cache timestamp
+* last access timestamp
+* age type
+    * from cache timestamp
+    * from last access timestamp
+* max age
+
+### 16.1 Query cache
+
+Database operations and data retrieval can become a bottleneck in applications, especially if the database sits on a remote server. The application code must be optimized to access the database as little as possible and still maintain the same functionality. The *Query cache* helps with this task, by caching retrieved data for re-use later.
 
 **more to follow**
