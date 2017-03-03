@@ -45,8 +45,8 @@ of those features will make it into the final version.
 * ~~simple visitor redirections~~
 * ~~simple response content appending~~
 * ~~simple route definitions in the framework with route collections~~
-* route specific pre/post dispatch hooks
-* route collection specific pre/post dispatch hooks
+* ~~route specific pre/post dispatch hooks~~
+* ~~route collection specific pre/post dispatch hooks~~
 
 ## Hooks
 
