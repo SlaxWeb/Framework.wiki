@@ -91,7 +91,7 @@ of those features will make it into the final version.
 * create table when creating model with slaxer, if user wants to (interactive)
 * migrations - help with the slaxer tool
 * execute Base Model callbacks as hooks using the Hooks component
-* move query builder to base database component from the database-pdo sub-component
+* ~~move query builder to base database component from the database-pdo sub-component~~
 
 ## Slaxer
 
@@ -123,8 +123,8 @@ State of this component should not hinder the release of the Framework.
 
 # Progress
 
-Finished features: **45**
+Finished features: **46**
 
 Total features: **72**
 
-Complete (%): **62**
+Complete (%): **64**
