@@ -113,7 +113,7 @@ State of this component should not hinder the release of the Framework.
 
 ## Cache
 
-* query caching
+* ~~query caching~~
 * page caching
 * template/View caching
 * config caching
@@ -123,8 +123,8 @@ State of this component should not hinder the release of the Framework.
 
 # Progress
 
-Finished features: **44**
+Finished features: **45**
 
 Total features: **72**
 
-Complete (%): **61**
+Complete (%): **62**
