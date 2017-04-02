@@ -74,6 +74,7 @@ of those features will make it into the final version.
 * slaxer command for view creation - the command creates a view and correct template
 * react templates *(RFC)*
 * add sub-template to the main view
+* add multiple subviews with the same name and load them in the same order
 
 ## Session
 
@@ -126,6 +127,6 @@ State of this component should not hinder the release of the Framework.
 
 Finished features: **47**
 
-Total features: **73**
+Total features: **74**
 
-Complete (%): **64**
+Complete (%): **63**
