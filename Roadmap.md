@@ -73,6 +73,7 @@ of those features will make it into the final version.
 * ~~view data caching~~
 * slaxer command for view creation - the command creates a view and correct template
 * react templates *(RFC)*
+* add sub-template to the main view
 
 ## Session
 
@@ -125,6 +126,6 @@ State of this component should not hinder the release of the Framework.
 
 Finished features: **47**
 
-Total features: **72**
+Total features: **73**
 
-Complete (%): **65**
+Complete (%): **64**
