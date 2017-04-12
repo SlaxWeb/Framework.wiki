@@ -73,8 +73,9 @@ of those features will make it into the final version.
 * ~~view data caching~~
 * slaxer command for view creation - the command creates a view and correct template
 * react templates *(RFC)*
-* add sub-template to the main view
-* add multiple subviews with the same name and load them in the same order
+* main view sub-templates
+* multiple subviews with the same name
+* template loading without view class
 
 ## Session
 
