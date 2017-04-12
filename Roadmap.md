@@ -128,6 +128,6 @@ State of this component should not hinder the release of the Framework.
 
 Finished features: **47**
 
-Total features: **74**
+Total features: **75**
 
-Complete (%): **63**
+Complete (%): **62**
