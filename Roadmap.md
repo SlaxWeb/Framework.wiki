@@ -73,9 +73,9 @@ of those features will make it into the final version.
 * ~~view data caching~~
 * slaxer command for view creation - the command creates a view and correct template
 * react templates *(RFC)*
-* main view sub-templates
-* multiple subviews with the same name
-* template loading without view class
+* ~~main view sub-templates~~
+* ~~multiple subviews with the same name~~
+* ~~template loading without view class~~
 
 ## Session
 
@@ -93,7 +93,7 @@ of those features will make it into the final version.
 * slaxer command for model creation
 * create table when creating model with slaxer, if user wants to (interactive)
 * migrations - help with the slaxer tool
-* execute Base Model callbacks as hooks using the Hooks component
+* ~~execute Base Model callbacks as hooks using the Hooks component~~
 * ~~move query builder to base database component from the database-pdo sub-component~~
 
 ## Slaxer
@@ -116,6 +116,7 @@ State of this component should not hinder the release of the Framework.
 
 ## Cache
 
+* ~~basic cache operations~~
 * ~~query caching~~
 * page caching
 * template/View caching
@@ -126,8 +127,8 @@ State of this component should not hinder the release of the Framework.
 
 # Progress
 
-Finished features: **47**
+Finished features: **51**
 
-Total features: **75**
+Total features: **76**
 
-Complete (%): **62**
+Complete (%): **67**
