@@ -116,7 +116,7 @@ class
 State of this component should not hinder the release of the Framework.
 
 * ~~high performance server exploiting the swoole php extension~~
-* high performance websocket driver exploiting the swoole php extension
+* ~~high performance websocket driver exploiting the swoole php extension~~
 
 ## Cache
 
