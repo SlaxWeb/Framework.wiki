@@ -99,6 +99,7 @@ of those features will make it into the final version.
 * migrations - help with the slaxer tool
 * ~~execute Base Model callbacks as hooks using the Hooks component~~
 * ~~move query builder to base database component from the database-pdo sub-component~~
+* Doctrine support
 
 ## Slaxer
 
@@ -133,6 +134,6 @@ State of this component should not hinder the release of the Framework.
 
 Finished features: **52**
 
-Total features: *77**
+Total features: *78**
 
-Complete (%): **67**
+Complete (%): **66**
