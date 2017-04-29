@@ -30,7 +30,7 @@ of those features will make it into the final version.
 * ~~PHP configuration file handling~~
 * ~~YML configuration file handling~~
 * ~~XML configuration file handling~~
-* JSON configuration file handling
+* ~~JSON configuration file handling~~
 * ~~multiple configuration resource locations~~
 * ~~multiple configuration resources~~
 * mixed configuration resource types in one instance
@@ -129,8 +129,8 @@ State of this component should not hinder the release of the Framework.
 
 # Progress
 
-Finished features: **52**
+Finished features: **53**
 
 Total features: **78**
 
-Complete (%): **66**
+Complete (%): **68**
