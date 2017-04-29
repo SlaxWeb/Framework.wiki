@@ -83,7 +83,7 @@ of those features will make it into the final version.
 
 ## Session
 
-* session for high performance server
+* ~~session for high performance server~~ - **ABANDONED**
 
 ## Database
 
@@ -111,7 +111,7 @@ class
 * create the whole MVC package command (creates model, view/template, and controller)
 * flexible sub-components (users can create new/extend existing sub-components and have them featured on sub-component install list)
 
-## AppServer - EXPERIMENTAL
+## AppServer - EXPERIMENTAL - **ABANDONED**
 
 State of this component should not hinder the release of the Framework.
 
@@ -131,8 +131,8 @@ State of this component should not hinder the release of the Framework.
 
 # Progress
 
-Finished features: **53**
+Finished features: **52**
 
-Total features: **80**
+Total features: *77**
 
-Complete (%): **66**
+Complete (%): **67**
