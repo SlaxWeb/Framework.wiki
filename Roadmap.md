@@ -35,6 +35,8 @@ of those features will make it into the final version.
 * ~~multiple configuration resources~~
 * mixed configuration resource types in one instance
 * ~~configuration item name prepends based on resource name~~
+* generated objects from configuration resources
+* persisting configuration items throughout the request and multiple requests
 
 ## Router
 
@@ -131,6 +133,6 @@ State of this component should not hinder the release of the Framework.
 
 Finished features: **53**
 
-Total features: **78**
+Total features: **80**
 
-Complete (%): **68**
+Complete (%): **66**
