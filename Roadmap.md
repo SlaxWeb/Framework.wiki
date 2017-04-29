@@ -17,6 +17,8 @@ of those features will make it into the final version.
 * ~~configuration files~~
 * move to JSON configuration files *(RFC)*
 * ~~move service providers from other components to the main component(bootstrap)~~ (not all were moved, only the core ones)
+* ~~Base Controller with loading service~~
+* Autoloaded services in base controller
 
 ## Logger
 
@@ -127,8 +129,8 @@ State of this component should not hinder the release of the Framework.
 
 # Progress
 
-Finished features: **51**
+Finished features: **52**
 
-Total features: **76**
+Total features: **78**
 
-Complete (%): **67**
+Complete (%): **66**
